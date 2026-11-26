@@ -30,8 +30,8 @@ const { site } = Astro.props;
     padding: var(--espaco-g) var(--espaco-m);
     /* O menu flutua por cima do fim da página; o rodapé abre espaço pra ele. */
     padding-bottom: calc(var(--espaco-g) + var(--reserva-menu) + env(safe-area-inset-bottom, 0px));
-    background: var(--cor-destaque);
-    color: var(--cor-sobre-destaque);
+    background: var(--cor-rodape-fundo);
+    color: var(--cor-rodape-texto);
     text-align: center;
   }
 
@@ -40,6 +40,7 @@ const { site } = Astro.props;
     font-family: var(--fonte-titulo);
     font-size: 1.5rem;
     font-weight: 800;
+    color: var(--cor-acento);
   }
 
   .redes {
@@ -57,7 +58,7 @@ const { site } = Astro.props;
   }
 
   a:focus-visible {
-    outline: var(--foco-largura) solid var(--cor-sobre-destaque);
+    outline: var(--foco-largura) solid var(--cor-foco-escuro);
     outline-offset: var(--foco-afastamento);
   }
 </style>

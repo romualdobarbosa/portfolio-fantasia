@@ -21,7 +21,8 @@ const { site } = Astro.props;
 
 <script>
   const DURACAO_MAXIMA = 2800; // ms, dentro do limite de 3 s
-  const CORES = ["--cor-destaque", "--cor-menu-fundo", "--cor-frevo-verde", "--cor-frevo-azul"];
+  // Sobre o campo de urucum: turquesa, papel e azul-tinta.
+  const CORES = ["--cor-acento", "--cor-sobre-destaque", "--cor-texto"];
 
   function soltarConfete(caixa: HTMLElement): void {
     const { width, height } = caixa.getBoundingClientRect();
@@ -64,6 +65,7 @@ const { site } = Astro.props;
     place-items: center;
     max-height: 100svh;
     padding: var(--espaco-m);
+    background: var(--cor-destaque);
   }
 
   .estandarte {
@@ -80,7 +82,7 @@ const { site } = Astro.props;
     height: auto;
   }
 
-  /* O nome fica no miolo amarelo do estandarte (coordenadas do viewBox). */
+  /* O nome fica no miolo de papel do estandarte (coordenadas do viewBox). */
   .nome {
     position: absolute;
     inset: 33% 29% 30%;
