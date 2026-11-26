@@ -108,13 +108,13 @@ As artes já estão prontas em `conteudo/artes/` (privado, só área de passagem
 **Descrição:** Criar `GridProjetos.astro` e `CardProjeto.astro` e montar na home, na ordem do campo `ordem`, cada card com marca e produto, levando à página do projeto. Uma coluna abaixo de 640 px, duas ou três acima.
 
 **Critérios de aceite:**
-- [ ] Ordem do grid igual à do campo `ordem`
-- [ ] Imagens abaixo da dobra com carregamento sob demanda
-- [ ] Cards alcançáveis pelo teclado, com foco visível
+- [x] Ordem do grid igual à do campo `ordem`
+- [x] Imagens abaixo da dobra com carregamento sob demanda
+- [x] Cards alcançáveis pelo teclado, com foco visível
 
 **Verificação:**
-- [ ] `npm run test:e2e`: cada card leva à página certa; navegação por teclado alcança os cards
-- [ ] Conferência manual das colunas em 390, 640 e 1440 px
+- [x] `npm run test:e2e`: cada card leva à página certa; navegação por teclado alcança os cards
+- [x] Conferência manual das colunas em 390, 640 e 1440 px
 
 **Dependências:** tarefa 4
 

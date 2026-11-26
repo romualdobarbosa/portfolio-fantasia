@@ -31,7 +31,7 @@ Detalhes, critérios e verificação de cada tarefa em `tasks/todo.md`.
 ### Fase 2: Conteúdo e páginas neutras
 - [x] Tarefa 3: Coleções de conteúdo com validações e conteúdo de demonstração
 - [x] Tarefa 4: Página de projeto
-- [ ] Tarefa 5: Grid de projetos na home
+- [x] Tarefa 5: Grid de projetos na home
 
 ### Checkpoint: Conteúdo
 - [ ] Do grid até cada projeto e de volta, no celular e no desktop, com Playwright passando

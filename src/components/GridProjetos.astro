@@ -1,0 +1,46 @@
+---
+import { getCollection } from "astro:content";
+import CardProjeto from "./CardProjeto.astro";
+
+const projetos = (await getCollection("projetos")).sort((a, b) => a.data.ordem - b.data.ordem);
+---
+
+<ul class="grid" data-grid>
+  {
+    projetos.map((projeto, i) => (
+      <li>
+        <CardProjeto
+          href={`/projetos/${projeto.id}/`}
+          marca={projeto.data.marca}
+          produto={projeto.data.produto}
+          capa={projeto.data.capa}
+          capaAlt={projeto.data.capaAlt}
+          prioridade={i === 0}
+        />
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espaco-g) var(--espaco-m);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media (min-width: 640px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

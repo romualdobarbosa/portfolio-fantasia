@@ -1,15 +1,30 @@
 ---
+import { getEntry } from "astro:content";
+import GridProjetos from "../components/GridProjetos.astro";
+import Base from "../layouts/Base.astro";
+
+const site = await getEntry("site", "site");
+const nome = site?.data.nome ?? "";
 ---
 
-<html lang="pt-BR">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>Bloco do Fusca</title>
-	</head>
-	<body>
-		<h1>Bloco do Fusca</h1>
-	</body>
-</html>
+<Base titulo={nome}>
+  <main class="home">
+    <h1>{nome}</h1>
+    <section id="projetos" aria-label="Projetos">
+      <GridProjetos />
+    </section>
+  </main>
+</Base>
+
+<style>
+  .home {
+    max-width: var(--largura-pagina);
+    margin-inline: auto;
+    padding: var(--espaco-g) var(--espaco-m);
+  }
+
+  h1 {
+    font-family: var(--fonte-titulo);
+    margin: 0 0 var(--espaco-g);
+  }
+</style>
