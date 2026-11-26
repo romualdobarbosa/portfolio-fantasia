@@ -75,8 +75,18 @@ const imagens = [{ src: data.capa, alt: data.capaAlt }, ...data.imagens];
 
   h1,
   h2 {
-    font-family: var(--fonte-titulo);
     margin: 0;
+  }
+
+  h1 {
+    font-family: var(--fonte-titulo);
+    font-weight: var(--peso-titulo);
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-family: var(--fonte-marca);
+    font-weight: 700;
   }
 
   .produto,
