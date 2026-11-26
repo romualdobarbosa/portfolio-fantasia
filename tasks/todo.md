@@ -125,9 +125,9 @@ As artes já estão prontas em `conteudo/artes/` (privado, só área de passagem
 ---
 
 ### Checkpoint: Conteúdo
-- [ ] Do grid até cada projeto e de volta, no celular e no desktop, com Playwright passando
-- [ ] Build falha com mensagem clara para cada regra de validação
-- [ ] Revisão humana
+- [x] Do grid até cada projeto e de volta, no celular e no desktop, com Playwright passando
+- [x] Build falha com mensagem clara para cada regra de validação
+- [x] Revisão humana
 
 ---
 

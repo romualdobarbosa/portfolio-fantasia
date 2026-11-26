@@ -34,8 +34,8 @@ Detalhes, critérios e verificação de cada tarefa em `tasks/todo.md`.
 - [x] Tarefa 5: Grid de projetos na home
 
 ### Checkpoint: Conteúdo
-- [ ] Do grid até cada projeto e de volta, no celular e no desktop, com Playwright passando
-- [ ] Build falha com mensagem clara para cada regra de validação
+- [x] Do grid até cada projeto e de volta, no celular e no desktop, com Playwright passando
+- [x] Build falha com mensagem clara para cada regra de validação
 
 ### Fase 3: Fantasia Bloco
 - [ ] Tarefa 6: Mecanismo de fantasia, menu e rodapé
