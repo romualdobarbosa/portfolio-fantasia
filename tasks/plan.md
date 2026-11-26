@@ -57,7 +57,7 @@ Detalhes, critérios e verificação de cada tarefa em `tasks/todo.md`.
 - [x] `git clone`, `npm install` e `npm run dev` funcionam sem `.env`
 
 ### Fase 5: Conteúdo real e deploy
-- [ ] Tarefa 12: Conteúdo real dos seis projetos no repositório privado
+- [x] Tarefa 12: Conteúdo real dos seis projetos no repositório privado
 - [ ] Tarefa 13: Workflow de deploy no repositório privado
 
 ### Checkpoint: Site provisório no ar

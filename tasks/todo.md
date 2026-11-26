@@ -286,7 +286,7 @@ As artes já estão prontas em `conteudo/artes/` (privado, só área de passagem
 **Descrição:** Montar em `conteudo/` o `site.json` real, os seis projetos com imagens de `originais/`, a foto, o boneco em `fantasias/bloco/` e os textos marcados com `textoConfirmado` conforme as notas privadas.
 
 **Critérios de aceite:**
-- [ ] `CONTEUDO_DIR=conteudo npm run build` passa
+- [x] `CONTEUDO_DIR=conteudo npm run build` passa
 - [x] Todo texto chutado com `textoConfirmado: false`
 - [x] Nenhum arquivo de `conteudo/` aparece no `git status` do público
 
@@ -294,7 +294,7 @@ As artes já estão prontas em `conteudo/artes/` (privado, só área de passagem
 - [x] `CONTEUDO_DIR=conteudo npm run test:e2e` e `npm run test:lh` com conteúdo real
 - [x] Conferência visual dos seis projetos no celular
 
-**Nota (26/11/2026):** conteúdo montado e commitado no repositório privado. Falta a foto real do Sobre, que não existe em lugar nenhum; build, e2e e Lighthouse passaram com uma foto substituta temporária. Pendências de texto e crédito anotadas em `conteudo/docs/notas.md`.
+**Nota (26/11/2026):** conteúdo montado e commitado no repositório privado. Foto real entregue, textos e ordem aprovados pelo mantenedor (`textoConfirmado: true`). Build, 92 testes ponta a ponta e Lighthouse 100/100/100 com o conteúdo real. Crédito da agência e anos ficam pendentes em `conteudo/docs/notas.md`.
 
 **Dependências:** checkpoint da fase 4
 
