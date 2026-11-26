@@ -109,6 +109,22 @@ test("e-mails permitidos passam", () => {
   });
 });
 
+test("package-lock.json fica fora da checagem de e-mail, mas não da lista privada", () => {
+  comRepo({}, (dir) => {
+    writeFileSync(join(dir, "package-lock.json"), `{"deprecated": "contate ${proibido("mantenedor")}"}\n`);
+    git(dir, "add", "-A");
+    git(dir, "commit", "-q", "-m", "lockfile");
+    assert.equal(varrer(dir).codigo, 0);
+    assert.equal(varrer(dir, "--historico").codigo, 0);
+    // O mesmo e-mail em outro arquivo continua barrado.
+    writeFileSync(join(dir, "a.md"), `${proibido("mantenedor")}\n`);
+    assert.equal(varrer(dir).codigo, 1);
+    rmSync(join(dir, "a.md"));
+    writeFileSync(join(dir, "package-lock.json"), `{"autor": "${TERMO}"}\n`);
+    assert.equal(varrer(dir).codigo, 1);
+  });
+});
+
 test("sem a lista privada roda só a checagem de e-mail", () => {
   comRepo({ lista: false }, (dir) => {
     writeFileSync(join(dir, "a.md"), `${TERMO}\n`);

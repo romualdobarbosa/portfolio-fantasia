@@ -7,6 +7,9 @@
 //   - endereço de e-mail fora da lista permitida: noreply do GitHub,
 //     noreply@anthropic.com (coautoria nos commits) e domínios reservados
 //     para exemplo (example.com, .org, .net), usados no conteudo-demo.
+//     O package-lock.json fica fora da checagem de e-mail: é gerado e traz
+//     e-mails de mantenedores de pacotes (em avisos de "deprecated"). A lista
+//     privada continua valendo para ele.
 //
 // Nunca imprime o que achou, só onde, para não vazar no log do CI.
 //
@@ -25,6 +28,8 @@ const EMAILS_PERMITIDOS = [
   /^noreply@anthropic\.com$/i,
   /@(?:[a-z0-9-]+\.)*example\.(?:com|org|net)$/i,
 ];
+
+const SEM_CHECAGEM_DE_EMAIL = new Set(["package-lock.json"]);
 
 const modo = process.argv.includes("--historico")
   ? "historico"
@@ -69,8 +74,9 @@ function emailPermitido(email) {
 }
 
 // Devolve o motivo do achado na linha, ou null.
-function checarLinha(linha) {
+function checarLinha(linha, caminhoReal = "") {
   if (temTermo(linha)) return "termo da lista privada";
+  if (SEM_CHECAGEM_DE_EMAIL.has(caminhoReal)) return null;
   for (const [email] of linha.matchAll(EMAIL)) {
     if (!emailPermitido(email)) return "e-mail fora da lista permitida";
   }
@@ -107,7 +113,7 @@ function checarArquivo(caminhoReal, buf) {
     .toString("utf8")
     .split("\n")
     .forEach((linha, i) => {
-      const motivo = checarLinha(linha);
+      const motivo = checarLinha(linha, caminhoReal);
       if (motivo) achados.push(`${caminho}:${i + 1}: ${motivo}`);
     });
 }
@@ -143,15 +149,19 @@ if (modo === "arvore") {
       .split("\n");
     let commit = "?";
     let arquivo = "";
+    let arquivoReal = "";
     for (const linha of log) {
       if (linha.startsWith("commit ")) {
         commit = linha.slice(7, 19);
-        arquivo = "";
+        arquivo = arquivoReal = "";
         continue;
       }
-      if (linha.startsWith("diff --git ")) arquivo = "";
-      if (linha.startsWith("+++ b/")) arquivo = mascarar(linha.slice(6));
-      const motivo = checarLinha(linha);
+      if (linha.startsWith("diff --git ")) arquivo = arquivoReal = "";
+      if (linha.startsWith("+++ b/")) {
+        arquivoReal = linha.slice(6);
+        arquivo = mascarar(arquivoReal);
+      }
+      const motivo = checarLinha(linha, arquivoReal);
       if (motivo) achados.push(`commit ${commit}${arquivo ? ` ${arquivo}` : ""}: ${motivo}`);
     }
   }

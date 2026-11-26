@@ -131,7 +131,7 @@ docs/
   ideia.md                Ideia refinada, anonimizada
   pesquisa-portfolios.md  Pesquisa de portfólios, anonimizada
   decisoes/               Registros de decisão (ADRs)
-lighthouserc.json
+lighthouserc.cjs
 .gitignore
 README.md                 Case para recrutador
 GLOSSARY.md               Linguagem do domínio
@@ -268,7 +268,7 @@ Roteiro único, nesta ordem, depois que o designer recebe o presente:
   - navegação por teclado alcança menu, cards e links com foco visível
   - `meta robots noindex` presente enquanto a variável `NOINDEX` não for `false`
   - regras de importação respeitadas (teste que varre os imports de `src/components`)
-- **Lighthouse CI** (`lighthouserc.json`), perfil celular, em home, uma página de projeto e sobre:
+- **Lighthouse CI** (`lighthouserc.cjs`), perfil celular, em home, uma página de projeto e sobre:
   - desempenho ≥ 90, acessibilidade ≥ 95, boas práticas ≥ 95
   - LCP < 2,5 s, CLS < 0,1, TBT < 200 ms
   - no CI público roda sobre o conteúdo de demonstração; no privado, sobre o real

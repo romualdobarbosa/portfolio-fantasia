@@ -231,20 +231,22 @@ As artes já estão prontas em `conteudo/artes/` (privado, só área de passagem
 
 ### Tarefa 10: Lighthouse CI com os orçamentos da spec
 
-**Descrição:** Instalar `@lhci/cli`, escrever `lighthouserc.json` com perfil celular sobre home, uma página de projeto e sobre, e os orçamentos da spec. Fechar o `npm run verify` com todas as etapas.
+**Descrição:** Instalar `@lhci/cli`, escrever `lighthouserc.cjs` com perfil celular sobre home, uma página de projeto e sobre, e os orçamentos da spec. Fechar o `npm run verify` com todas as etapas.
 
 **Critérios de aceite:**
-- [ ] Desempenho ≥ 90, acessibilidade ≥ 95, boas práticas ≥ 95
-- [ ] LCP < 2,5 s, CLS < 0,1, TBT < 200 ms
-- [ ] `npm run verify` roda privacidade, check, testes unitários (`test:unit`), build, e2e e Lighthouse em sequência
+- [x] Desempenho ≥ 90, acessibilidade ≥ 95, boas práticas ≥ 95
+- [x] LCP < 2,5 s, CLS < 0,1, TBT < 200 ms
+- [x] `npm run verify` roda privacidade, check, testes unitários (`test:unit`), build, e2e e Lighthouse em sequência
 
 **Verificação:**
-- [ ] `npm run test:lh` passa com a demonstração
-- [ ] Piorar um orçamento de propósito faz o comando falhar
+- [x] `npm run test:lh` passa com a demonstração
+- [x] Piorar um orçamento de propósito faz o comando falhar
+
+**Nota:** a config ficou em `lighthouserc.cjs` (JS) para achar a página de projeto no `dist/`, já que o slug muda entre demonstração e conteúdo real. Primeira medição com a demonstração: 100 nas três categorias nas três páginas, LCP entre 1,0 e 1,2 s, CLS 0, TBT 0. O `package-lock.json` saiu só da checagem genérica de e-mail da varredura (autorizado em 26/11/2026), porque o `@lhci/cli` trouxe o e-mail de um mantenedor num aviso de "deprecated".
 
 **Dependências:** tarefas 8 e 9
 
-**Arquivos:** `lighthouserc.json`, `package.json`
+**Arquivos:** `lighthouserc.cjs`, `package.json`
 
 **Tamanho:** S
 

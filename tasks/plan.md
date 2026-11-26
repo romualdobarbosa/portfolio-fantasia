@@ -49,7 +49,7 @@ Detalhes, critérios e verificação de cada tarefa em `tasks/todo.md`.
 - [x] Revisão humana do visual provisório
 
 ### Fase 4: Qualidade e CI público
-- [ ] Tarefa 10: Lighthouse CI com os orçamentos da spec
+- [x] Tarefa 10: Lighthouse CI com os orçamentos da spec
 - [ ] Tarefa 11: CI público no GitHub Actions
 
 ### Checkpoint: Repositório público pronto
