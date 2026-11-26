@@ -1,11 +1,10 @@
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { defineCollection } from "astro:content";
 import type { Loader } from "astro/loaders";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { conteudoDir as base, indexavel } from "./ambiente";
-import { fantasia } from "./fantasias/ativa";
 
 const frase = z.string().min(20).max(280);
 
@@ -87,24 +86,24 @@ const projetos = defineCollection({
     }),
 });
 
-// Artes pessoais que a fantasia ativa exige. Moram no conteúdo, nunca em src/.
+// Imagens de fantasias/<fantasia>/ no conteúdo, com id "<fantasia>/<arquivo>".
+// Quais delas a fantasia ativa exige é conferido no Base.astro: importar a
+// fantasia aqui quebra o astro dev, porque ela traz componentes .astro.
 function artesLoader(): Loader {
-  const pasta = `${base}/fantasias/${fantasia.nome}`;
+  const raiz = `${base}/fantasias`;
   return {
     name: "artes",
     load: async ({ store, parseData }) => {
-      const faltando = fantasia.artes.filter((a) => !existsSync(resolve(pasta, a.arquivo)));
-      if (faltando.length > 0) {
-        throw new Error(
-          `A fantasia ${fantasia.nome} exige artes pessoais que não estão no conteúdo:\n- ` +
-            faltando.map((a) => `${a.id}: falta ${pasta}/${a.arquivo}`).join("\n- "),
-        );
-      }
       store.clear();
-      for (const { id, arquivo, alt } of fantasia.artes) {
-        const filePath = `${pasta}/${arquivo}`;
-        const data = await parseData({ id, data: { src: `./${arquivo}`, alt }, filePath: resolve(filePath) });
-        store.set({ id, data, filePath });
+      if (!existsSync(raiz)) return;
+      for (const pasta of readdirSync(raiz, { withFileTypes: true }).filter((e) => e.isDirectory())) {
+        for (const arquivo of readdirSync(`${raiz}/${pasta.name}`)) {
+          if (!/\.(png|jpe?g|webp|avif)$/i.test(arquivo)) continue;
+          const id = `${pasta.name}/${arquivo}`;
+          const filePath = `${raiz}/${id}`;
+          const data = await parseData({ id, data: { src: `./${arquivo}` }, filePath: resolve(filePath) });
+          store.set({ id, data, filePath });
+        }
       }
     },
   };
@@ -112,7 +111,7 @@ function artesLoader(): Loader {
 
 const artes = defineCollection({
   loader: artesLoader(),
-  schema: ({ image }) => z.object({ src: image(), alt: z.string().min(5) }),
+  schema: ({ image }) => z.object({ src: image() }),
 });
 
 const site = defineCollection({

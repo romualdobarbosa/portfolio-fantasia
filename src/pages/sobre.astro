@@ -1,10 +1,11 @@
 ---
-import { getCollection, getEntry } from "astro:content";
+import { getEntry } from "astro:content";
+import { carregarArtes } from "../fantasias/artes";
 import { fantasia } from "../fantasias/ativa";
 import Base from "../layouts/Base.astro";
 
 const site = (await getEntry("site", "site"))!.data;
-const artes = Object.fromEntries((await getCollection("artes")).map((a) => [a.id, a.data]));
+const artes = await carregarArtes(fantasia);
 const { Sobre } = fantasia;
 ---
 

@@ -4,6 +4,7 @@ import { getImage } from "astro:assets";
 import { getEntry } from "astro:content";
 import { indexavel } from "../ambiente";
 import { fantasia } from "../fantasias/ativa";
+import { carregarArtes } from "../fantasias/artes";
 
 interface Props {
   titulo: string;
@@ -14,6 +15,8 @@ interface Props {
 const { titulo, descricao, imagem } = Astro.props;
 const site = (await getEntry("site", "site"))!.data;
 const { Moldura } = fantasia;
+// Toda página confere as artes pessoais, para o build falhar mesmo sem o Sobre.
+await carregarArtes(fantasia);
 
 // URLs absolutas, porque é assim que WhatsApp e afins leem o Open Graph.
 const absoluta = (caminho: string) => new URL(caminho, Astro.site).href;
