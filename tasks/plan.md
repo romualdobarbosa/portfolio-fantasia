@@ -41,7 +41,7 @@ Detalhes, critérios e verificação de cada tarefa em `tasks/todo.md`.
 - [x] Tarefa 6: Mecanismo de fantasia, menu e rodapé
 - [x] Tarefa 7: Arte pessoal e página Sobre
 - [x] Tarefa 8: Abertura com o estandarte animado
-- [ ] Tarefa 9: Metadados, Open Graph, `noindex` e 404
+- [x] Tarefa 9: Metadados, Open Graph, `noindex` e 404
 
 ### Checkpoint: Site completo com demonstração
 - [ ] Todas as histórias de visitante funcionam com o conteúdo de demonstração

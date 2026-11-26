@@ -8,6 +8,6 @@ const artes = Object.fromEntries((await getCollection("artes")).map((a) => [a.id
 const { Sobre } = fantasia;
 ---
 
-<Base titulo={`Sobre | ${site.nome}`}>
+<Base titulo={`Sobre | ${site.nome}`} descricao={site.sobre[0]!}>
   <Sobre site={site} artes={artes} />
 </Base>

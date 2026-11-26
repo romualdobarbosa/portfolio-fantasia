@@ -202,13 +202,15 @@ As artes já estão prontas em `conteudo/artes/` (privado, só área de passagem
 **Descrição:** Completar o `Base.astro` com título, descrição e Open Graph por página (imagem de capa nas páginas de projeto), `meta robots noindex` enquanto `NOINDEX` não for `false`, e criar a página 404 dentro da moldura.
 
 **Critérios de aceite:**
-- [ ] `noindex` presente sem a variável e ausente com `NOINDEX=false`
-- [ ] Toda página tem `og:title`, `og:description` e `og:image` com URL absoluta
-- [ ] 404 mostra o menu e leva de volta ao grid
+- [x] `noindex` presente sem a variável e ausente com `NOINDEX=false`
+- [x] Toda página tem `og:title`, `og:description` e `og:image` com URL absoluta
+- [x] 404 mostra o menu e leva de volta ao grid
 
 **Verificação:**
-- [ ] `npm run test:e2e`: teste do `noindex` nos dois estados e da 404
+- [x] `npm run test:e2e`: teste do `noindex` nos dois estados e da 404
 - [ ] Prévia conferida com um validador de Open Graph sobre o `preview` exposto, ou no WhatsApp na fase 5
+
+**Nota:** o domínio vem de `SITE_URL` no build (padrão `http://localhost:4321`), para nunca entrar no repositório. O cartaz da home é gerado no build pela fantasia ativa (`og.png`). A conferência da prévia fica para a fase 5, quando houver endereço público.
 
 **Dependências:** tarefa 6
 
@@ -300,7 +302,7 @@ As artes já estão prontas em `conteudo/artes/` (privado, só área de passagem
 
 ### Tarefa 13: Workflow de deploy no repositório privado
 
-**Descrição:** Escrever `conteudo/.github/workflows/deploy.yml`, disparado por push na `main` e manualmente, que baixa o código com `CODIGO_TOKEN`, faz o build com o conteúdo real e `noindex`, roda os testes e publica com `wrangler pages deploy`. Criar o projeto no Cloudflare Pages e os segredos só com autorização.
+**Descrição:** Escrever `conteudo/.github/workflows/deploy.yml`, disparado por push na `main` e manualmente, que baixa o código com `CODIGO_TOKEN`, faz o build com o conteúdo real, `noindex` e `SITE_URL` do endereço publicado, roda os testes e publica com `wrangler pages deploy`. Criar o projeto no Cloudflare Pages e os segredos só com autorização.
 
 **Critérios de aceite:**
 - [ ] Site no ar num `*.pages.dev`, com `noindex`

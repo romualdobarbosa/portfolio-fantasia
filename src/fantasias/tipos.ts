@@ -29,4 +29,6 @@ export interface Fantasia {
   /** Primeira seção da home. */
   Abertura: Componente<{ site: Site }>;
   Sobre: Componente<{ site: Site; artes: Artes }>;
+  /** Cartaz da prévia de link (Open Graph): SVG de 1200x630, virado PNG no build. */
+  cartaz: (site: Site) => string;
 }

@@ -4,13 +4,8 @@ import { defineCollection } from "astro:content";
 import type { Loader } from "astro/loaders";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
-import { loadEnv } from "vite";
+import { conteudoDir as base, indexavel } from "./ambiente";
 import { fantasia } from "./fantasias/ativa";
-
-// process.env não enxerga o .env aqui; loadEnv lê os dois.
-const env = loadEnv(process.env.NODE_ENV ?? "development", process.cwd(), "");
-const base = env.CONTEUDO_DIR || "conteudo-demo";
-const indexavel = env.NOINDEX === "false";
 
 const frase = z.string().min(20).max(280);
 

@@ -140,3 +140,16 @@ test("arte pessoal faltando derruba o build nomeando a arte e a fantasia", () =>
     assert.match(saida, /boneco/);
   });
 });
+
+test("noindex sai do HTML só com NOINDEX=false", () => {
+  comProjeto((dir) => {
+    const robots = /<meta name="robots" content="noindex/;
+    const padrao = build(dir);
+    assert.equal(padrao.codigo, 0, padrao.saida);
+    assert.match(readFileSync(join(dir, "dist/index.html"), "utf8"), robots);
+
+    const indexavel = build(dir, { NOINDEX: "false" });
+    assert.equal(indexavel.codigo, 0, indexavel.saida);
+    assert.doesNotMatch(readFileSync(join(dir, "dist/index.html"), "utf8"), robots);
+  });
+});

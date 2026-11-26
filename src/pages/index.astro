@@ -8,7 +8,7 @@ const site = (await getEntry("site", "site"))!.data;
 const { Abertura } = fantasia;
 ---
 
-<Base titulo={site.nome}>
+<Base titulo={site.nome} descricao={site.sobre[0]!}>
   <Abertura site={site} />
   <main class="home">
     <section id="projetos" aria-label="Projetos">

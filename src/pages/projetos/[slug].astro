@@ -19,11 +19,15 @@ interface Props {
 }
 const { projeto, proximo } = Astro.props;
 const { data } = projeto;
-const site = await getEntry("site", "site");
+const site = (await getEntry("site", "site"))!.data;
 const imagens = [{ src: data.capa, alt: data.capaAlt }, ...data.imagens];
 ---
 
-<Base titulo={`${data.marca}, ${data.produto} | ${site?.data.nome ?? ""}`}>
+<Base
+  titulo={`${data.marca}, ${data.produto} | ${site.nome}`}
+  descricao={data.desafio}
+  imagem={{ src: data.capa, alt: data.capaAlt }}
+>
   <main class="projeto">
     <header class="cabecalho">
       <h1 data-campo="marca">{data.marca}</h1>

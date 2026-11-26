@@ -1,0 +1,35 @@
+---
+import { getEntry } from "astro:content";
+import Base from "../layouts/Base.astro";
+
+const site = (await getEntry("site", "site"))!.data;
+---
+
+<Base titulo={`Página não encontrada | ${site.nome}`} descricao="Esta página não existe.">
+  <main class="nao-encontrada" data-404>
+    <h1>Página não encontrada</h1>
+    <p>O endereço não leva a nenhuma página daqui.</p>
+    <a href="/#projetos" data-voltar>Ver os projetos</a>
+  </main>
+</Base>
+
+<style>
+  .nao-encontrada {
+    max-width: var(--largura-texto);
+    margin-inline: auto;
+    padding: var(--espaco-g) var(--espaco-m);
+  }
+
+  h1 {
+    font-family: var(--fonte-titulo);
+  }
+
+  a {
+    color: var(--cor-link);
+  }
+
+  a:focus-visible {
+    outline: var(--foco-largura) solid var(--cor-foco);
+    outline-offset: var(--foco-afastamento);
+  }
+</style>
