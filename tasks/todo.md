@@ -87,13 +87,13 @@ As artes já estão prontas em `conteudo/artes/` (privado, só área de passagem
 **Descrição:** Criar `src/pages/projetos/[slug].astro` e `GaleriaProjeto.astro`, neutros, com marca, produto, desafio, solução, crédito quando houver, imagens por `astro:assets` com `alt`, link para o próximo projeto (o último leva ao primeiro) e para o grid. Instalar Playwright e escrever o primeiro teste e2e, rodando contra `npm run preview` nas viewports 390x844 e 1440x900.
 
 **Critérios de aceite:**
-- [ ] Cada imagem ocupa a largura da tela até o tamanho original e nunca é ampliada
-- [ ] O próximo do último projeto é o primeiro pela `ordem`
-- [ ] Nenhuma cor ou fonte solta no componente, só variáveis
+- [x] Cada imagem ocupa a largura da tela até o tamanho original e nunca é ampliada
+- [x] O próximo do último projeto é o primeiro pela `ordem`
+- [x] Nenhuma cor ou fonte solta no componente, só variáveis
 
 **Verificação:**
-- [ ] `npm run test:e2e`: cada página mostra marca, produto, desafio, solução e ao menos uma imagem; o link de próximo segue a ordem em ciclo
-- [ ] Conferência manual da imagem de 1920 px e da menor, no celular e no desktop
+- [x] `npm run test:e2e`: cada página mostra marca, produto, desafio, solução e ao menos uma imagem; o link de próximo segue a ordem em ciclo
+- [x] Conferência manual da imagem de 1920 px e da menor, no celular e no desktop
 
 **Dependências:** tarefa 3
 

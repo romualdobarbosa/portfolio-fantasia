@@ -1,0 +1,94 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getCollection, getEntry, type CollectionEntry } from "astro:content";
+import GaleriaProjeto from "../../components/GaleriaProjeto.astro";
+import Base from "../../layouts/Base.astro";
+
+export const getStaticPaths = (async () => {
+  const projetos = (await getCollection("projetos")).sort((a, b) => a.data.ordem - b.data.ordem);
+  return projetos.map((projeto, i) => ({
+    params: { slug: projeto.id },
+    // O próximo do último é o primeiro.
+    props: { projeto, proximo: projetos[(i + 1) % projetos.length]! },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  projeto: CollectionEntry<"projetos">;
+  proximo: CollectionEntry<"projetos">;
+}
+const { projeto, proximo } = Astro.props;
+const { data } = projeto;
+const site = await getEntry("site", "site");
+const imagens = [{ src: data.capa, alt: data.capaAlt }, ...data.imagens];
+---
+
+<Base titulo={`${data.marca}, ${data.produto} | ${site?.data.nome ?? ""}`}>
+  <main class="projeto">
+    <header class="cabecalho">
+      <h1 data-campo="marca">{data.marca}</h1>
+      <p class="produto">
+        <span data-campo="produto">{data.produto}</span>{data.ano && <span>, {data.ano}</span>}
+      </p>
+    </header>
+
+    <GaleriaProjeto imagens={imagens} />
+
+    <div class="texto">
+      <section>
+        <h2>Desafio</h2>
+        <p data-campo="desafio">{data.desafio}</p>
+      </section>
+      <section>
+        <h2>Solução</h2>
+        <p data-campo="solucao">{data.solucao}</p>
+      </section>
+      {data.credito && <p class="credito">{data.credito}</p>}
+    </div>
+
+    <nav class="navegacao" aria-label="Projetos">
+      <a href={`/projetos/${proximo.id}/`} data-proximo>Próximo projeto: {proximo.data.marca}</a>
+      <a href="/#projetos" data-voltar>Todos os projetos</a>
+    </nav>
+  </main>
+</Base>
+
+<style>
+  .projeto {
+    display: grid;
+    gap: var(--espaco-g);
+    padding-block: var(--espaco-g);
+  }
+
+  .cabecalho,
+  .texto,
+  .navegacao {
+    width: 100%;
+    max-width: var(--largura-texto);
+    margin-inline: auto;
+    padding-inline: var(--espaco-m);
+  }
+
+  h1,
+  h2 {
+    font-family: var(--fonte-titulo);
+    margin: 0;
+  }
+
+  .produto,
+  .credito {
+    color: var(--cor-suave);
+    margin: var(--espaco-p) 0 0;
+  }
+
+  .navegacao {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--espaco-m);
+  }
+
+  .navegacao a {
+    color: var(--cor-link);
+  }
+</style>

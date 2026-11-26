@@ -1,0 +1,51 @@
+---
+// Versão mínima. Metadados, Open Graph, noindex e a moldura da fantasia
+// entram nas tarefas 6 e 9.
+interface Props {
+  titulo: string;
+}
+const { titulo } = Astro.props;
+---
+
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>{titulo}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  /* Tokens provisórios até a fantasia assumir na tarefa 6. */
+  :root {
+    --cor-fundo: #fff;
+    --cor-texto: #1a1a1a;
+    --cor-suave: #5c5c5c;
+    --cor-link: #1a1a1a;
+    --fonte-texto: system-ui, sans-serif;
+    --fonte-titulo: system-ui, sans-serif;
+    --espaco-p: 0.5rem;
+    --espaco-m: 1rem;
+    --espaco-g: 2.5rem;
+    --largura-texto: 40rem;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: var(--fonte-texto);
+    line-height: 1.5;
+  }
+</style>
