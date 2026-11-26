@@ -1,0 +1,107 @@
+<!doctype html>
+<!--
+  Prancha fictícia da Cajuína Serena para o conteúdo de demonstração.
+  Existe para haver uma imagem de exatamente 1920 px de largura.
+  Renderizar: ver scripts/demo/README.md
+-->
+<html lang="pt-BR">
+<meta charset="utf-8">
+<style>
+  :root {
+    --amarelo: #e8c25a;
+    --azul: #5e9ec4;
+    --verde: #5fae44;
+    --marrom: #6b4426;
+    --creme: #fbf4e2;
+  }
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; }
+  body {
+    background: var(--azul);
+    font-family: "Inter", sans-serif;
+    color: var(--creme);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 72px 96px;
+  }
+  .topo {
+    display: flex;
+    justify-content: space-between;
+    font-size: 22px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .palco { display: grid; place-items: center; }
+  .rotulo {
+    position: relative;
+    width: 1240px;
+    height: 440px;
+    background: var(--amarelo);
+    color: var(--marrom);
+    display: grid;
+    grid-template-columns: 1fr 1.7fr 1fr;
+    align-items: center;
+    outline: 3px dashed var(--creme);
+    outline-offset: 18px;
+  }
+  .marca {
+    font-family: "Noto Serif", serif;
+    font-weight: 900;
+    font-size: 92px;
+    line-height: 0.95;
+    text-align: center;
+    align-self: stretch;
+    display: grid;
+    place-content: center;
+    border-inline: 2px dashed rgba(107, 68, 38, 0.35);
+    letter-spacing: 0.02em;
+  }
+  .lado {
+    padding: 0 48px;
+    font-size: 22px;
+    line-height: 1.5;
+    font-weight: 500;
+  }
+  .selo {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    border: 4px solid var(--marrom);
+    display: grid; place-items: center;
+    font-family: "Noto Serif", serif;
+    font-weight: 900;
+    font-size: 64px;
+    margin-bottom: 24px;
+  }
+  .paleta { display: flex; gap: 48px; }
+  .cor { display: flex; align-items: center; gap: 18px; font-size: 22px; }
+  .amostra { width: 72px; height: 72px; border-radius: 50%; border: 3px solid var(--creme); }
+  .cor b { display: block; font-weight: 700; }
+</style>
+<body>
+  <div class="topo">
+    <span>Cajuína Serena · rótulo planificado</span>
+    <span>Escala 1:2</span>
+  </div>
+  <div class="palco">
+    <div class="rotulo">
+      <div class="lado">
+        <div class="selo">S</div>
+        Cajuína artesanal<br>do Piauí
+      </div>
+      <div class="marca">CAJUÍNA<br>SERENA</div>
+      <div class="lado">
+        500 ml<br>
+        Clarificada e cozida<br>no banho-maria<br>
+        Agite antes de abrir
+      </div>
+    </div>
+  </div>
+  <div class="paleta">
+    <div class="cor"><span class="amostra" style="background: var(--amarelo)"></span><span><b>Amarelo caju</b>#E8C25A</span></div>
+    <div class="cor"><span class="amostra" style="background: var(--marrom)"></span><span><b>Marrom tipo</b>#6B4426</span></div>
+    <div class="cor"><span class="amostra" style="background: var(--verde)"></span><span><b>Verde folha</b>#5FAE44</span></div>
+    <div class="cor"><span class="amostra" style="background: var(--creme)"></span><span><b>Creme</b>#FBF4E2</span></div>
+  </div>
+</body>
+</html>

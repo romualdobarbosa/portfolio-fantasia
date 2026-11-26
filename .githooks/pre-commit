@@ -1,0 +1,3 @@
+#!/bin/sh
+# Bloqueia o commit se a varredura de privacidade achar algo no stage.
+exec node scripts/checar-privacidade.mjs --stage

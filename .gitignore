@@ -1,0 +1,24 @@
+# Conteúdo real: repositório privado separado
+conteudo/
+
+# Variáveis de ambiente e segredos
+.env
+.env.*
+
+# Dependências e build
+node_modules/
+dist/
+.astro/
+
+# Relatórios de teste
+test-results/
+playwright-report/
+blob-report/
+.lighthouseci/
+
+# Cloudflare
+.wrangler/
+
+# Sistema e editor
+.DS_Store
+*.log

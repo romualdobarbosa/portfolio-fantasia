@@ -1,0 +1,181 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync, spawnSync } from "node:child_process";
+import { mkdtempSync, mkdirSync, writeFileSync, cpSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+
+const raiz = resolve(import.meta.dirname, "../..");
+const script = join(raiz, "scripts/checar-privacidade.mjs");
+const TERMO = "Zebulon Quixabá";
+// Montado em tempo de execução para o próprio teste não ter e-mail literal.
+const proibido = (usuario) => `${usuario}@` + "pessoal.test";
+
+function git(dir, ...args) {
+  return execFileSync("git", args, { cwd: dir, encoding: "utf8" });
+}
+
+function novoRepo({ lista = true } = {}) {
+  const dir = mkdtempSync(join(tmpdir(), "privacidade-"));
+  git(dir, "init", "-q", "-b", "main");
+  git(dir, "config", "user.name", "Teste");
+  git(dir, "config", "user.email", "123+teste@users.noreply.github.com");
+  git(dir, "config", "commit.gpgsign", "false");
+  writeFileSync(join(dir, ".gitignore"), "conteudo/\n");
+  if (lista) {
+    mkdirSync(join(dir, "conteudo"));
+    writeFileSync(join(dir, "conteudo/privacidade.txt"), `# termos proibidos\n\n${TERMO}\n`);
+  }
+  return dir;
+}
+
+function varrer(dir, ...args) {
+  const r = spawnSync(process.execPath, [script, ...args], { cwd: dir, encoding: "utf8" });
+  return { codigo: r.status, saida: r.stdout + r.stderr };
+}
+
+function comRepo(opcoes, corpo) {
+  const dir = novoRepo(opcoes);
+  try {
+    corpo(dir);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+test("repo limpo passa", () => {
+  comRepo({}, (dir) => {
+    writeFileSync(join(dir, "ok.md"), "nada pessoal aqui\n");
+    assert.equal(varrer(dir).codigo, 0);
+  });
+});
+
+test("termo da lista falha com arquivo e linha, sem imprimir o termo", () => {
+  comRepo({}, (dir) => {
+    writeFileSync(join(dir, "doc.md"), "linha um\nfeito por zebulon quixaba\n");
+    const { codigo, saida } = varrer(dir);
+    assert.equal(codigo, 1);
+    assert.match(saida, /doc\.md:2/);
+    assert.doesNotMatch(saida, /zebulon/i);
+  });
+});
+
+test("termo só conta como palavra inteira", () => {
+  comRepo({}, (dir) => {
+    writeFileSync(join(dir, "conteudo/privacidade.txt"), "Quixa\n");
+    writeFileSync(join(dir, "a.md"), "Quixabeira, aquixaz e sha512-k7Quixa9==\n");
+    assert.equal(varrer(dir).codigo, 0);
+    writeFileSync(join(dir, "b.md"), "feito na Quixá.\n");
+    assert.equal(varrer(dir).codigo, 1);
+  });
+});
+
+test("termo no nome do arquivo também falha", () => {
+  comRepo({}, (dir) => {
+    mkdirSync(join(dir, "zebulon-quixaba"));
+    writeFileSync(join(dir, "zebulon-quixaba/a.md"), "x\n");
+    writeFileSync(join(dir, "conteudo/privacidade.txt"), "zebulon-quixaba\n");
+    const { codigo, saida } = varrer(dir);
+    assert.equal(codigo, 1);
+    assert.match(saida, /nome do arquivo/);
+    assert.doesNotMatch(saida, /zebulon/i);
+  });
+});
+
+test("e-mail fora da lista permitida falha sem imprimir o e-mail", () => {
+  comRepo({}, (dir) => {
+    writeFileSync(join(dir, "a.md"), `fale com ${proibido("fulano.real")}\n`);
+    const { codigo, saida } = varrer(dir);
+    assert.equal(codigo, 1);
+    assert.match(saida, /a\.md:1/);
+    assert.doesNotMatch(saida, /fulano|pessoal/);
+  });
+});
+
+test("e-mails permitidos passam", () => {
+  comRepo({}, (dir) => {
+    writeFileSync(
+      join(dir, "a.md"),
+      [
+        "123+alguem@users.noreply.github.com",
+        "contato@example.com",
+        "estudio@demo.example.org",
+        "Co-Authored-By: Claude <noreply@anthropic.com>",
+        "pacote @astrojs/check e astro@7.4.13",
+      ].join("\n"),
+    );
+    const { codigo, saida } = varrer(dir);
+    assert.equal(codigo, 0, saida);
+  });
+});
+
+test("sem a lista privada roda só a checagem de e-mail", () => {
+  comRepo({ lista: false }, (dir) => {
+    writeFileSync(join(dir, "a.md"), `${TERMO}\n`);
+    assert.equal(varrer(dir).codigo, 0);
+    writeFileSync(join(dir, "b.md"), `${proibido("x")}\n`);
+    assert.equal(varrer(dir).codigo, 1);
+  });
+});
+
+test("arquivos ignorados pelo git não entram", () => {
+  comRepo({}, (dir) => {
+    writeFileSync(join(dir, "conteudo/real.md"), `${TERMO} ${proibido("x")}\n`);
+    assert.equal(varrer(dir).codigo, 0);
+  });
+});
+
+test("--stage varre o conteúdo no stage, não a cópia de trabalho", () => {
+  comRepo({}, (dir) => {
+    writeFileSync(join(dir, "a.md"), `${TERMO}\n`);
+    git(dir, "add", "a.md");
+    writeFileSync(join(dir, "a.md"), "limpo\n");
+    writeFileSync(join(dir, "fora-do-stage.md"), `${proibido("x")}\n`);
+    const { codigo, saida } = varrer(dir, "--stage");
+    assert.equal(codigo, 1);
+    assert.match(saida, /a\.md:1/);
+    assert.doesNotMatch(saida, /fora-do-stage/);
+  });
+});
+
+test("--historico acha termo removido e e-mail de autor", () => {
+  comRepo({}, (dir) => {
+    writeFileSync(join(dir, "a.md"), `${TERMO}\n`);
+    git(dir, "add", "a.md");
+    git(dir, "commit", "-q", "--no-verify", "-m", "primeiro");
+    writeFileSync(join(dir, "a.md"), "limpo\n");
+    git(dir, "commit", "-q", "--no-verify", "-am", "segundo");
+    assert.equal(varrer(dir).codigo, 0);
+    const hist = varrer(dir, "--historico");
+    assert.equal(hist.codigo, 1);
+    assert.doesNotMatch(hist.saida, /zebulon/i);
+
+    comRepo({ lista: false }, (outro) => {
+      writeFileSync(join(outro, "a.md"), "ok\n");
+      git(outro, "add", "a.md");
+      git(outro, "-c", `user.email=${proibido("pessoa")}`, "commit", "-q", "--no-verify", "-m", "x");
+      const r = varrer(outro, "--historico");
+      assert.equal(r.codigo, 1);
+      assert.doesNotMatch(r.saida, /pessoa/);
+    });
+  });
+});
+
+test("hook de pre-commit bloqueia commit com achado", () => {
+  comRepo({}, (dir) => {
+    mkdirSync(join(dir, "scripts"));
+    cpSync(script, join(dir, "scripts/checar-privacidade.mjs"));
+    cpSync(join(raiz, ".githooks"), join(dir, ".githooks"), { recursive: true });
+    git(dir, "config", "core.hooksPath", ".githooks");
+
+    writeFileSync(join(dir, "a.md"), `${proibido("x")}\n`);
+    git(dir, "add", "a.md");
+    const bloqueado = spawnSync("git", ["commit", "-q", "-m", "x"], { cwd: dir, encoding: "utf8" });
+    assert.notEqual(bloqueado.status, 0);
+
+    writeFileSync(join(dir, "a.md"), "limpo\n");
+    git(dir, "add", "-A");
+    const liberado = spawnSync("git", ["commit", "-q", "-m", "x"], { cwd: dir, encoding: "utf8" });
+    assert.equal(liberado.status, 0, liberado.stderr);
+  });
+});
