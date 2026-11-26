@@ -44,9 +44,9 @@ Detalhes, critérios e verificação de cada tarefa em `tasks/todo.md`.
 - [x] Tarefa 9: Metadados, Open Graph, `noindex` e 404
 
 ### Checkpoint: Site completo com demonstração
-- [ ] Todas as histórias de visitante funcionam com o conteúdo de demonstração
-- [ ] Troca para a fantasia `lisa` muda o visual sem tocar no conteúdo
-- [ ] Revisão humana do visual provisório
+- [x] Todas as histórias de visitante funcionam com o conteúdo de demonstração
+- [x] Troca para a fantasia `lisa` muda o visual sem tocar no conteúdo
+- [x] Revisão humana do visual provisório
 
 ### Fase 4: Qualidade e CI público
 - [ ] Tarefa 10: Lighthouse CI com os orçamentos da spec

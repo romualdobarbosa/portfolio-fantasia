@@ -221,9 +221,9 @@ As artes já estão prontas em `conteudo/artes/` (privado, só área de passagem
 ---
 
 ### Checkpoint: Site completo com demonstração
-- [ ] Todas as histórias de visitante funcionam com o conteúdo de demonstração
-- [ ] Troca de fantasia comprovada
-- [ ] Revisão humana do visual provisório
+- [x] Todas as histórias de visitante funcionam com o conteúdo de demonstração
+- [x] Troca de fantasia comprovada
+- [x] Revisão humana do visual provisório
 
 ---
 
