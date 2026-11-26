@@ -180,14 +180,14 @@ As artes já estão prontas em `conteudo/artes/` (privado, só área de passagem
 **Descrição:** Criar `Abertura.astro` na fantasia Bloco com o estandarte em SVG, animado com CSS e Web Animations API, sem biblioteca. O nome do designer entra como texto do `site.json` sobre a arte. Confete junto. A abertura ocupa no máximo a altura da tela e nada trava o scroll.
 
 **Critérios de aceite:**
-- [ ] Animação termina em até 3 s
-- [ ] Com `prefers-reduced-motion: reduce`, o estandarte aparece parado e completo e não há confete
-- [ ] Um scroll a partir do topo mostra o primeiro card, inclusive com a animação em andamento
+- [x] Animação termina em até 3 s
+- [x] Com `prefers-reduced-motion: reduce`, o estandarte aparece parado e completo e não há confete
+- [x] Um scroll a partir do topo mostra o primeiro card, inclusive com a animação em andamento
 
 **Verificação:**
-- [ ] `npm run test:e2e`: movimento reduzido e scroll durante a animação
-- [ ] Medição manual do peso da home até o primeiro scroll (meta: 500 KB) no painel de rede
-- [ ] Conferência visual no celular
+- [x] `npm run test:e2e`: movimento reduzido e scroll durante a animação
+- [x] Medição manual do peso da home até o primeiro scroll (meta: 500 KB) no painel de rede
+- [x] Conferência visual no celular
 
 **Dependências:** tarefa 6
 

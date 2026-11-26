@@ -40,7 +40,7 @@ Detalhes, critérios e verificação de cada tarefa em `tasks/todo.md`.
 ### Fase 3: Fantasia Bloco
 - [x] Tarefa 6: Mecanismo de fantasia, menu e rodapé
 - [x] Tarefa 7: Arte pessoal e página Sobre
-- [ ] Tarefa 8: Abertura com o estandarte animado
+- [x] Tarefa 8: Abertura com o estandarte animado
 - [ ] Tarefa 9: Metadados, Open Graph, `noindex` e 404
 
 ### Checkpoint: Site completo com demonstração

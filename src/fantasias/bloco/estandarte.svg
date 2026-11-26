@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 780" aria-hidden="true">
+  <!-- Estandarte provisório, desenhado a partir de uma referência gerada por IA.
+       Sem nome na arte: o nome entra como texto por cima. Camadas animadas pelas
+       classes estandarte-*. -->
+  <defs>
+    <pattern id="franja" width="6" height="12" patternUnits="userSpaceOnUse">
+      <rect width="3" height="12" fill="#d9a42a"/>
+    </pattern>
+    <polygon id="estrela" points="0.0,-9.0 2.2,-3.1 8.6,-2.8 3.6,1.2 5.3,7.3 0.0,3.8 -5.3,7.3 -3.6,1.2 -8.6,-2.8 -2.2,-3.1" fill="#f2c94c"/>
+    <path id="gota" d="M0 -9 C5 -2 6 3 0 9 C-6 3 -5 -2 0 -9 Z"/>
+    <g id="sombrinha">
+      <path d="M0 0 L-16.0 0.0 A16 16 0 0 1 -14.8 -6.1 Z" fill="#a3211a"/>
+      <path d="M0 0 L-14.8 -6.1 A16 16 0 0 1 -11.3 -11.3 Z" fill="#f2c94c"/>
+      <path d="M0 0 L-11.3 -11.3 A16 16 0 0 1 -6.1 -14.8 Z" fill="#1f8a4c"/>
+      <path d="M0 0 L-6.1 -14.8 A16 16 0 0 1 -0.0 -16.0 Z" fill="#2747a8"/>
+      <path d="M0 0 L-0.0 -16.0 A16 16 0 0 1 6.1 -14.8 Z" fill="#a3211a"/>
+      <path d="M0 0 L6.1 -14.8 A16 16 0 0 1 11.3 -11.3 Z" fill="#f2c94c"/>
+      <path d="M0 0 L11.3 -11.3 A16 16 0 0 1 14.8 -6.1 Z" fill="#1f8a4c"/>
+      <path d="M0 0 L14.8 -6.1 A16 16 0 0 1 16.0 -0.0 Z" fill="#2747a8"/>
+      <path d="M0 0 V14 a3 3 0 0 1 -6 0" fill="none" stroke="#fff6e5" stroke-width="2"/>
+    </g>
+  </defs>
+
+  <g class="estandarte-cordao">
+    <path d="M100 176 L300 30 L500 176" fill="none" stroke="#e7b53b" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M100 176 L300 30 L500 176" fill="none" stroke="#a3211a" stroke-width="7" stroke-dasharray="5 7" stroke-linejoin="round"/>
+  </g>
+
+  <g class="estandarte-tecido">
+    <polygon class="estandarte-franja" points="112,585 300,710 488,585 488,630 300,755 112,630" fill="url(#franja)"/>
+    <polygon points="110,195 490,195 490,590 300,715 110,590" fill="#e7b53b"/>
+    <polygon points="118,203 482,203 482,586 300,705 118,586" fill="#a3211a"/>
+    <polygon points="168,253 432,253 432,560 300,648 168,560" fill="#f2c94c" stroke="#e7b53b" stroke-width="4"/>
+    <g class="estandarte-ornamentos">
+      <use href="#sombrinha" x="143" y="236"/>
+      <use href="#sombrinha" x="457" y="236"/>
+      <use href="#estrela" x="143" y="300"/> <use href="#estrela" x="457" y="300"/> <use href="#estrela" x="143" y="440"/> <use href="#estrela" x="457" y="440"/> <use href="#estrela" x="143" y="555"/> <use href="#estrela" x="457" y="555"/> <use href="#estrela" x="225" y="228"/> <use href="#estrela" x="375" y="228"/> <use href="#estrela" x="220" y="640"/> <use href="#estrela" x="380" y="640"/>
+      <use href="#gota" transform="translate(134 370) rotate(-30)" fill="#2747a8"/> <use href="#gota" transform="translate(143 364) rotate(0)" fill="#f2c94c"/> <use href="#gota" transform="translate(152 370) rotate(30)" fill="#1f8a4c"/> <use href="#gota" transform="translate(448 370) rotate(-30)" fill="#2747a8"/> <use href="#gota" transform="translate(457 364) rotate(0)" fill="#f2c94c"/> <use href="#gota" transform="translate(466 370) rotate(30)" fill="#1f8a4c"/> <use href="#gota" transform="translate(134 500) rotate(-30)" fill="#2747a8"/> <use href="#gota" transform="translate(143 494) rotate(0)" fill="#f2c94c"/> <use href="#gota" transform="translate(152 500) rotate(30)" fill="#1f8a4c"/> <use href="#gota" transform="translate(448 500) rotate(-30)" fill="#2747a8"/> <use href="#gota" transform="translate(457 494) rotate(0)" fill="#f2c94c"/> <use href="#gota" transform="translate(466 500) rotate(30)" fill="#1f8a4c"/> <use href="#gota" transform="translate(291 690) rotate(-30)" fill="#2747a8"/> <use href="#gota" transform="translate(300 684) rotate(0)" fill="#f2c94c"/> <use href="#gota" transform="translate(309 690) rotate(30)" fill="#1f8a4c"/>
+      <path d="M190 228 q10 -10 20 0" fill="none" stroke="#1f8a4c" stroke-width="5" stroke-linecap="round"/>
+      <path d="M390 228 q10 -10 20 0" fill="none" stroke="#1f8a4c" stroke-width="5" stroke-linecap="round"/>
+      <path d="M160 600 q12 -14 24 0 t24 0 t24 0 t24 0" fill="none" stroke="#1f8a4c" stroke-width="5" stroke-linecap="round" transform="rotate(33 160 600)"/>
+      <path d="M440 600 q-12 -14 -24 0 t-24 0 t-24 0 t-24 0" fill="none" stroke="#1f8a4c" stroke-width="5" stroke-linecap="round" transform="rotate(-33 440 600)"/>
+    </g>
+  </g>
+
+  <g class="estandarte-haste">
+    <rect x="70" y="170" width="460" height="18" rx="9" fill="#7a4a24"/>
+    <circle cx="56" cy="179" r="16" fill="#e7b53b"/>
+    <circle cx="544" cy="179" r="16" fill="#e7b53b"/>
+    <rect x="135" y="164" width="34" height="42" rx="3" fill="#a3211a"/>
+    <rect x="225" y="164" width="34" height="42" rx="3" fill="#a3211a"/>
+    <rect x="341" y="164" width="34" height="42" rx="3" fill="#a3211a"/>
+    <rect x="431" y="164" width="34" height="42" rx="3" fill="#a3211a"/>
+  </g>
+</svg>
