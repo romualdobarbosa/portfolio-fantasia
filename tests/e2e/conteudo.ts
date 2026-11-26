@@ -17,7 +17,17 @@ export function slugsEmOrdem(): string[] {
     .map((p) => p.slug);
 }
 
+interface Site {
+  email: string;
+  redes: { rede: string; url: string }[];
+  sobre: string[];
+}
+
+export function site(): Site {
+  const [dados] = JSON.parse(readFileSync(join(base, "site.json"), "utf8")) as Site[];
+  return dados!;
+}
+
 export function emailDoSite(): string {
-  const [site] = JSON.parse(readFileSync(join(base, "site.json"), "utf8")) as { email: string }[];
-  return site!.email;
+  return site().email;
 }

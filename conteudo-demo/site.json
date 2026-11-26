@@ -11,6 +11,8 @@
     "sobre": [
       "Designer gráfico que gosta de cor chapada, letra grande e coisa feita pra ser vista de longe.",
       "Trabalha com identidade, embalagem e campanha, quase sempre para marca pequena com história boa."
-    ]
+    ],
+    "foto": "./sobre/foto.jpg",
+    "fotoAlt": "Designer sorrindo, de óculos e camiseta verde, sentado no estúdio com cartazes coloridos na parede"
   }
 ]

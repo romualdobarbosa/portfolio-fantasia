@@ -159,13 +159,13 @@ As artes já estão prontas em `conteudo/artes/` (privado, só área de passagem
 **Descrição:** Criar `artes.ts` na fantasia Bloco, declarando o boneco (arquivo e `alt`), e a validação que faz o build falhar quando falta uma arte pessoal da fantasia ativa, dizendo qual e de qual fantasia. Pôr no conteúdo de demonstração um boneco fictício em `fantasias/bloco/` e uma foto em `sobre/`. Criar `Sobre.astro` na fantasia e `src/pages/sobre.astro` com o boneco em destaque, a foto menor, as frases do `site.json` e os contatos.
 
 **Critérios de aceite:**
-- [ ] Remover o boneco do conteúdo faz o build falhar com a mensagem certa
-- [ ] Nenhum arquivo em `src/fantasias/` retrata o designer
-- [ ] Sobre mostra boneco, foto, de uma a três frases e contatos
+- [x] Remover o boneco do conteúdo faz o build falhar com a mensagem certa
+- [x] Nenhum arquivo em `src/fantasias/` retrata o designer
+- [x] Sobre mostra boneco, foto, de uma a três frases e contatos
 
 **Verificação:**
-- [ ] `npm run build` passa; teste da falha com um diretório de conteúdo temporário
-- [ ] `npm run test:e2e`: menu no Sobre e contatos presentes
+- [x] `npm run build` passa; teste da falha com um diretório de conteúdo temporário
+- [x] `npm run test:e2e`: menu no Sobre e contatos presentes
 
 **Dependências:** tarefa 6
 

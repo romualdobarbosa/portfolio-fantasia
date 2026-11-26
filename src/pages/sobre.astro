@@ -1,0 +1,13 @@
+---
+import { getCollection, getEntry } from "astro:content";
+import { fantasia } from "../fantasias/ativa";
+import Base from "../layouts/Base.astro";
+
+const site = (await getEntry("site", "site"))!.data;
+const artes = Object.fromEntries((await getCollection("artes")).map((a) => [a.id, a.data]));
+const { Sobre } = fantasia;
+---
+
+<Base titulo={`Sobre | ${site.nome}`}>
+  <Sobre site={site} artes={artes} />
+</Base>

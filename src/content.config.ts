@@ -5,6 +5,7 @@ import type { Loader } from "astro/loaders";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { loadEnv } from "vite";
+import { fantasia } from "./fantasias/ativa";
 
 // process.env não enxerga o .env aqui; loadEnv lê os dois.
 const env = loadEnv(process.env.NODE_ENV ?? "development", process.cwd(), "");
@@ -91,15 +92,45 @@ const projetos = defineCollection({
     }),
 });
 
+// Artes pessoais que a fantasia ativa exige. Moram no conteúdo, nunca em src/.
+function artesLoader(): Loader {
+  const pasta = `${base}/fantasias/${fantasia.nome}`;
+  return {
+    name: "artes",
+    load: async ({ store, parseData }) => {
+      const faltando = fantasia.artes.filter((a) => !existsSync(resolve(pasta, a.arquivo)));
+      if (faltando.length > 0) {
+        throw new Error(
+          `A fantasia ${fantasia.nome} exige artes pessoais que não estão no conteúdo:\n- ` +
+            faltando.map((a) => `${a.id}: falta ${pasta}/${a.arquivo}`).join("\n- "),
+        );
+      }
+      store.clear();
+      for (const { id, arquivo, alt } of fantasia.artes) {
+        const filePath = `${pasta}/${arquivo}`;
+        const data = await parseData({ id, data: { src: `./${arquivo}`, alt }, filePath: resolve(filePath) });
+        store.set({ id, data, filePath });
+      }
+    },
+  };
+}
+
+const artes = defineCollection({
+  loader: artesLoader(),
+  schema: ({ image }) => z.object({ src: image(), alt: z.string().min(5) }),
+});
+
 const site = defineCollection({
   loader: file(`./${base}/site.json`),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     nome: z.string(),
     apelido: z.string(),
     email: z.email(),
     redes: z.array(z.object({ rede: z.string(), url: z.url() })),
     sobre: z.array(frase).min(1).max(3),
+    foto: image(),
+    fotoAlt: z.string().min(5),
   }),
 });
 
-export const collections = { projetos, site };
+export const collections = { projetos, site, artes };

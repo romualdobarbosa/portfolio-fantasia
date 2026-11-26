@@ -130,3 +130,13 @@ test("texto a confirmar só derruba o build com NOINDEX=false", () => {
     assert.match(indexavel.saida, /textoConfirmado/);
   });
 });
+
+test("arte pessoal faltando derruba o build nomeando a arte e a fantasia", () => {
+  comProjeto((dir) => {
+    rmSync(join(dir, "teste/fantasias/bloco/boneco.png"));
+    const { codigo, saida } = build(dir);
+    assert.notEqual(codigo, 0);
+    assert.match(saida, /fantasia bloco/);
+    assert.match(saida, /boneco/);
+  });
+});

@@ -1,8 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { emailDoSite, slugsEmOrdem } from "./conteudo";
 
-// O Sobre entra na lista na tarefa 7.
-const paginas = ["/", `/projetos/${slugsEmOrdem()[0]}/`];
+const paginas = ["/", `/projetos/${slugsEmOrdem()[0]}/`, "/sobre/"];
 
 for (const pagina of paginas) {
   test.describe(`menu em ${pagina}`, () => {

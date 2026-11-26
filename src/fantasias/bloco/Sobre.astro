@@ -1,0 +1,121 @@
+---
+import { Picture } from "astro:assets";
+import type { Artes, Site } from "../tipos";
+
+interface Props {
+  site: Site;
+  artes: Artes;
+}
+const { site, artes } = Astro.props;
+// A validação do conteúdo garante que o boneco existe.
+const boneco = artes.boneco!;
+---
+
+<main class="sobre" data-sobre>
+  <div class="boneco" data-boneco>
+    <Picture
+      src={boneco.src}
+      alt={boneco.alt}
+      formats={["avif", "webp"]}
+      widths={[...[300, 450].filter((w) => w < boneco.src.width), boneco.src.width]}
+      sizes="(min-width: 768px) 30vw, 60vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+
+  <div class="texto">
+    <h1>Sobre</h1>
+    {site.sobre.map((frase) => <p data-frase>{frase}</p>)}
+
+    <Picture
+      class="foto"
+      src={site.foto}
+      alt={site.fotoAlt}
+      formats={["avif", "webp"]}
+      widths={[240, 480]}
+      sizes="15rem"
+      data-foto
+    />
+
+    <ul class="contatos" data-contatos>
+      <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+      {
+        site.redes.map(({ rede, url }) => (
+          <li>
+            <a href={url}>{rede}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</main>
+
+<style>
+  .sobre {
+    display: grid;
+    gap: var(--espaco-g);
+    max-width: var(--largura-pagina);
+    margin-inline: auto;
+    padding: var(--espaco-g) var(--espaco-m);
+  }
+
+  @media (min-width: 768px) {
+    .sobre {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      align-items: center;
+    }
+  }
+
+  /* O boneco é o destaque: ocupa a altura da tela sem passar do tamanho original. */
+  .boneco :global(img) {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 85vh;
+    margin-inline: auto;
+  }
+
+  h1 {
+    margin: 0 0 var(--espaco-m);
+    color: var(--cor-destaque);
+    font-family: var(--fonte-titulo);
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  p {
+    max-width: var(--largura-texto);
+    font-size: 1.25rem;
+  }
+
+  .texto :global(.foto) {
+    display: block;
+    width: 15rem;
+    max-width: 100%;
+    height: auto;
+    margin-block: var(--espaco-g);
+    border-radius: var(--raio);
+  }
+
+  .contatos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-m);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    color: var(--cor-link);
+    font-weight: 700;
+  }
+
+  a:focus-visible {
+    outline: var(--foco-largura) solid var(--cor-foco);
+    outline-offset: var(--foco-afastamento);
+  }
+</style>
