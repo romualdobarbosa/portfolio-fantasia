@@ -54,8 +54,8 @@ As artes já estão prontas em `conteudo/artes/` (privado, só área de passagem
 
 ### Checkpoint: Fundação
 - [x] `npm run privacidade`, `npm run check` e `npm run build` passam
-- [ ] Revisão humana
-- [ ] Com autorização: primeiro commit, criação do `portfolio-fantasia` privado no GitHub e do `portfolio-fantasia-conteudo` privado, push dos dois
+- [x] Revisão humana
+- [x] Com autorização: primeiro commit, criação do `portfolio-fantasia` privado no GitHub e do `portfolio-fantasia-conteudo` privado, push dos dois
 
 ---
 

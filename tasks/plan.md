@@ -26,7 +26,7 @@ Detalhes, critérios e verificação de cada tarefa em `tasks/todo.md`.
 
 ### Checkpoint: Fundação
 - [x] `npm run privacidade`, `npm run check` e `npm run build` passam
-- [ ] Revisão humana, depois primeiro commit e criação do repo `portfolio-fantasia` privado (só com autorização)
+- [x] Revisão humana, depois primeiro commit e criação do repo `portfolio-fantasia` privado (só com autorização)
 
 ### Fase 2: Conteúdo e páginas neutras
 - [ ] Tarefa 3: Coleções de conteúdo com validações e conteúdo de demonstração
