@@ -258,12 +258,12 @@ As artes já estão prontas em `conteudo/artes/` (privado, só área de passagem
 
 **Critérios de aceite:**
 - [ ] Workflow verde no primeiro push autorizado
-- [ ] Nenhum `secrets.` no arquivo
-- [ ] Node 22 e cache de npm
+- [x] Nenhum `secrets.` no arquivo
+- [x] Node 22 e cache de npm
 
 **Verificação:**
 - [ ] Execução verde no GitHub (`gh run watch`)
-- [ ] Clone limpo num diretório temporário: `npm install` e `npm run dev` sobem sem `.env`
+- [x] Clone limpo num diretório temporário: `npm install` e `npm run dev` sobem sem `.env`
 
 **Dependências:** tarefa 10
 
