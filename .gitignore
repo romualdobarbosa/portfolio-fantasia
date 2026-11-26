@@ -22,3 +22,8 @@ blob-report/
 # Sistema e editor
 .DS_Store
 *.log
+
+# Contexto de design do Impeccable: vive no conteúdo privado, aqui só links
+/PRODUCT.md
+/DESIGN.md
+/.impeccable
