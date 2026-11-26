@@ -1,45 +1,33 @@
 ---
-// Versão mínima. Metadados, Open Graph, noindex e a moldura da fantasia
-// entram nas tarefas 6 e 9.
+// Metadados, Open Graph e noindex entram na tarefa 9.
+import { getEntry } from "astro:content";
+import { fantasia } from "../fantasias/ativa";
+
 interface Props {
   titulo: string;
 }
 const { titulo } = Astro.props;
+const site = (await getEntry("site", "site"))!.data;
+const { Moldura } = fantasia;
 ---
 
-<html lang="pt-BR">
+<html lang="pt-BR" data-fantasia={fantasia.nome}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <title>{titulo}</title>
   </head>
   <body>
-    <slot />
+    <Moldura site={site}>
+      <slot />
+    </Moldura>
   </body>
 </html>
 
 <style is:global>
-  /* Tokens provisórios até a fantasia assumir na tarefa 6. */
-  :root {
-    --cor-fundo: #fff;
-    --cor-texto: #1a1a1a;
-    --cor-suave: #5c5c5c;
-    --cor-link: #1a1a1a;
-    --cor-foco: #1a1a1a;
-    --fonte-texto: system-ui, sans-serif;
-    --fonte-titulo: system-ui, sans-serif;
-    --espaco-p: 0.5rem;
-    --espaco-m: 1rem;
-    --espaco-g: 2.5rem;
-    --largura-texto: 40rem;
-    --largura-pagina: 80rem;
-    --raio: 0.25rem;
-    --foco-largura: 3px;
-    --foco-afastamento: 4px;
-  }
-
+  /* Só o reset. Cores, fontes e espaços vêm do tokens.css da fantasia ativa. */
   *,
   *::before,
   *::after {

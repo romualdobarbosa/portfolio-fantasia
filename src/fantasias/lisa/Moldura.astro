@@ -1,0 +1,50 @@
+---
+import type { Site } from "../tipos";
+import "./tokens.css";
+
+interface Props {
+  site: Site;
+}
+const { site } = Astro.props;
+---
+
+<nav class="menu" aria-label="Menu" data-menu>
+  <a href="/#projetos">Projetos</a>
+  <a href="/sobre/">Sobre</a>
+  <a href={`mailto:${site.email}`} data-email>E-mail</a>
+</nav>
+<slot />
+<footer class="rodape" data-rodape>
+  <a href={`mailto:${site.email}`}>{site.email}</a>
+  {site.redes.map(({ rede, url }) => <a href={url}>{rede}</a>)}
+</footer>
+
+<style>
+  .menu {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    gap: var(--espaco-m);
+    padding: var(--espaco-m);
+    background: var(--cor-fundo);
+    border-bottom: 1px solid var(--cor-suave);
+  }
+
+  .rodape {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-m);
+    padding: var(--espaco-g) var(--espaco-m);
+    color: var(--cor-suave);
+  }
+
+  a {
+    color: var(--cor-link);
+  }
+
+  a:focus-visible {
+    outline: var(--foco-largura) solid var(--cor-foco);
+    outline-offset: var(--foco-afastamento);
+  }
+</style>

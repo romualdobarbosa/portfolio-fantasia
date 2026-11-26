@@ -38,7 +38,7 @@ Detalhes, critérios e verificação de cada tarefa em `tasks/todo.md`.
 - [x] Build falha com mensagem clara para cada regra de validação
 
 ### Fase 3: Fantasia Bloco
-- [ ] Tarefa 6: Mecanismo de fantasia, menu e rodapé
+- [x] Tarefa 6: Mecanismo de fantasia, menu e rodapé
 - [ ] Tarefa 7: Arte pessoal e página Sobre
 - [ ] Tarefa 8: Abertura com o estandarte animado
 - [ ] Tarefa 9: Metadados, Open Graph, `noindex` e 404

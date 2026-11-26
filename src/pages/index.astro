@@ -1,15 +1,16 @@
 ---
 import { getEntry } from "astro:content";
 import GridProjetos from "../components/GridProjetos.astro";
+import { fantasia } from "../fantasias/ativa";
 import Base from "../layouts/Base.astro";
 
-const site = await getEntry("site", "site");
-const nome = site?.data.nome ?? "";
+const site = (await getEntry("site", "site"))!.data;
+const { Abertura } = fantasia;
 ---
 
-<Base titulo={nome}>
+<Base titulo={site.nome}>
+  <Abertura site={site} />
   <main class="home">
-    <h1>{nome}</h1>
     <section id="projetos" aria-label="Projetos">
       <GridProjetos />
     </section>
@@ -21,10 +22,5 @@ const nome = site?.data.nome ?? "";
     max-width: var(--largura-pagina);
     margin-inline: auto;
     padding: var(--espaco-g) var(--espaco-m);
-  }
-
-  h1 {
-    font-family: var(--fonte-titulo);
-    margin: 0 0 var(--espaco-g);
   }
 </style>

@@ -16,3 +16,8 @@ export function slugsEmOrdem(): string[] {
     .sort((a, b) => a.ordem - b.ordem)
     .map((p) => p.slug);
 }
+
+export function emailDoSite(): string {
+  const [site] = JSON.parse(readFileSync(join(base, "site.json"), "utf8")) as { email: string }[];
+  return site!.email;
+}

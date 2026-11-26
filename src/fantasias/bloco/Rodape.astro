@@ -1,0 +1,63 @@
+---
+import type { Site } from "../tipos";
+
+interface Props {
+  site: Site;
+}
+const { site } = Astro.props;
+---
+
+<footer class="rodape" data-rodape>
+  <p class="nome">{site.nome}</p>
+  <ul class="redes">
+    <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+    {
+      site.redes.map(({ rede, url }) => (
+        <li>
+          <a href={url}>{rede}</a>
+        </li>
+      ))
+    }
+  </ul>
+</footer>
+
+<style>
+  .rodape {
+    display: grid;
+    gap: var(--espaco-m);
+    justify-items: center;
+    margin-top: var(--espaco-g);
+    padding: var(--espaco-g) var(--espaco-m);
+    /* O menu flutua por cima do fim da página; o rodapé abre espaço pra ele. */
+    padding-bottom: calc(var(--espaco-g) + var(--reserva-menu) + env(safe-area-inset-bottom, 0px));
+    background: var(--cor-destaque);
+    color: var(--cor-sobre-destaque);
+    text-align: center;
+  }
+
+  .nome {
+    margin: 0;
+    font-family: var(--fonte-titulo);
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+
+  .redes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--espaco-m);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  a:focus-visible {
+    outline: var(--foco-largura) solid var(--cor-sobre-destaque);
+    outline-offset: var(--foco-afastamento);
+  }
+</style>

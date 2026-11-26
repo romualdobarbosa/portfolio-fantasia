@@ -1,0 +1,15 @@
+---
+import type { Site } from "../tipos";
+import Menu from "./Menu.astro";
+import Rodape from "./Rodape.astro";
+import "./tokens.css";
+
+interface Props {
+  site: Site;
+}
+const { site } = Astro.props;
+---
+
+<Menu email={site.email} />
+<slot />
+<Rodape site={site} />

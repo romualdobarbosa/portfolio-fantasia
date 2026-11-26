@@ -1,0 +1,30 @@
+---
+// Provisória: o estandarte animado entra na tarefa 8.
+import type { Site } from "../tipos";
+
+interface Props {
+  site: Site;
+}
+const { site } = Astro.props;
+---
+
+<header class="abertura" data-abertura>
+  <h1>{site.nome}</h1>
+</header>
+
+<style>
+  .abertura {
+    max-width: var(--largura-pagina);
+    margin-inline: auto;
+    padding: var(--espaco-g) var(--espaco-m) 0;
+  }
+
+  h1 {
+    margin: 0;
+    color: var(--cor-destaque);
+    font-family: var(--fonte-titulo);
+    font-size: clamp(2.5rem, 10vw, 6rem);
+    font-weight: 800;
+    line-height: 1;
+  }
+</style>

@@ -1,0 +1,48 @@
+---
+interface Props {
+  email: string;
+}
+const { email } = Astro.props;
+---
+
+<nav class="menu" aria-label="Menu" data-menu>
+  <a href="/#projetos">Projetos</a>
+  <a href="/sobre/">Sobre</a>
+  <a href={`mailto:${email}`} data-email>E-mail</a>
+</nav>
+
+<style>
+  /* Flutua no pé da tela, ao alcance do polegar, sem hambúrguer. */
+  .menu {
+    position: fixed;
+    z-index: 10;
+    left: 50%;
+    bottom: calc(var(--espaco-m) + env(safe-area-inset-bottom, 0px));
+    translate: -50% 0;
+    display: flex;
+    gap: var(--espaco-p);
+    padding: var(--espaco-p);
+    background: var(--cor-menu-fundo);
+    border-radius: 999px;
+    box-shadow: var(--sombra-menu);
+  }
+
+  a {
+    padding: var(--espaco-p) var(--espaco-m);
+    color: var(--cor-menu-texto);
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    border-radius: 999px;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  a:focus-visible {
+    outline: var(--foco-largura) solid var(--cor-foco);
+    outline-offset: 2px;
+  }
+</style>

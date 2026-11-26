@@ -1,0 +1,26 @@
+/* Fantasia Bloco. Valores provisórios: paleta e tipografia finais são
+   decisão de design e entram depois, só trocando este arquivo. */
+:root {
+  --cor-fundo: #fff6e5;
+  --cor-texto: #1f1a17;
+  --cor-suave: #5e5048;
+  --cor-link: #a3211a;
+  --cor-foco: #1b4dd8;
+  --cor-destaque: #a3211a;
+  --cor-sobre-destaque: #fff6e5;
+  --cor-menu-fundo: #ffcf33;
+  --cor-menu-texto: #1f1a17;
+  --fonte-texto: system-ui, sans-serif;
+  --fonte-titulo: ui-rounded, "Trebuchet MS", system-ui, sans-serif;
+  --espaco-p: 0.5rem;
+  --espaco-m: 1rem;
+  --espaco-g: 2.5rem;
+  --largura-texto: 40rem;
+  --largura-pagina: 80rem;
+  --raio: 0.5rem;
+  --foco-largura: 3px;
+  --foco-afastamento: 4px;
+  --sombra-menu: 0 0.25rem 1rem rgb(31 26 23 / 0.25);
+  /* Espaço que o menu ocupa no pé da tela, para não cobrir o rodapé. */
+  --reserva-menu: 5.5rem;
+}

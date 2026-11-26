@@ -138,13 +138,13 @@ As artes já estão prontas em `conteudo/artes/` (privado, só área de passagem
 **Descrição:** Criar `src/fantasias/ativa.ts` como único ponto de troca e fazer o `Base.astro` montar a moldura da fantasia ativa. Criar na fantasia Bloco o menu flutuante (Projetos, Sobre e o e-mail do `site.json` como `mailto:`), o rodapé e `tokens.css` com valores provisórios. Criar a fantasia `lisa`, minimalista: fundo claro, fonte do sistema, sem arte nem animação, abertura só com o nome em texto. Escrever o teste das regras de importação.
 
 **Critérios de aceite:**
-- [ ] Menu fixo e visível em todas as páginas, sem hambúrguer no celular
-- [ ] Trocar `ativa.ts` para `lisa` muda o visual sem alterar nenhum arquivo de conteúdo
-- [ ] Nada em `src/components/` importa de `src/fantasias/`, e nada em `src/` importa de `conteudo/` ou `conteudo-demo/`
+- [x] Menu fixo e visível em todas as páginas, sem hambúrguer no celular
+- [x] Trocar `ativa.ts` para `lisa` muda o visual sem alterar nenhum arquivo de conteúdo
+- [x] Nada em `src/components/` importa de `src/fantasias/`, e nada em `src/` importa de `conteudo/` ou `conteudo-demo/`
 
 **Verificação:**
-- [ ] `npm run test:e2e`: menu com três itens em home, projeto e sobre; `mailto:` igual ao do `site.json`; foco visível pelo teclado; teste de imports
-- [ ] Build com cada fantasia ativa, conferido no navegador
+- [x] `npm run test:e2e`: menu com três itens em home, projeto e sobre; `mailto:` igual ao do `site.json`; foco visível pelo teclado; teste de imports
+- [x] Build com cada fantasia ativa, conferido no navegador
 
 **Dependências:** tarefa 5
 

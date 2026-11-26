@@ -1,0 +1,18 @@
+/* Fantasia Lisa: mínima, para provar que a troca de fantasia funciona. */
+:root {
+  --cor-fundo: #fafafa;
+  --cor-texto: #111;
+  --cor-suave: #555;
+  --cor-link: #111;
+  --cor-foco: #0b57d0;
+  --fonte-texto: system-ui, sans-serif;
+  --fonte-titulo: system-ui, sans-serif;
+  --espaco-p: 0.5rem;
+  --espaco-m: 1rem;
+  --espaco-g: 2.5rem;
+  --largura-texto: 40rem;
+  --largura-pagina: 80rem;
+  --raio: 0;
+  --foco-largura: 2px;
+  --foco-afastamento: 3px;
+}
