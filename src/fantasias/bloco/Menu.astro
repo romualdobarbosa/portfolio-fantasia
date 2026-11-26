@@ -23,6 +23,8 @@ const { email } = Astro.props;
     gap: var(--espaco-p);
     padding: var(--espaco-p);
     background: var(--cor-menu-fundo);
+    /* A borda separa o menu do rodapé, que tem o mesmo azul. */
+    border: 2px solid var(--cor-acento);
     border-radius: 999px;
     box-shadow: var(--sombra-menu);
   }
@@ -35,6 +37,11 @@ const { email } = Astro.props;
     text-decoration: none;
     white-space: nowrap;
     border-radius: 999px;
+  }
+
+  /* A ação principal (falar com o designer) leva o acento. */
+  a[data-email] {
+    color: var(--cor-acento);
   }
 
   a:hover {

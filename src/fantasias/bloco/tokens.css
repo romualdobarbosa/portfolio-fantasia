@@ -68,7 +68,7 @@
   --foco-afastamento: 4px;
   --sombra-menu: 0 0.25rem 1rem rgb(29 37 66 / 0.3);
   /* Espaço que o menu ocupa no pé da tela, para não cobrir o rodapé. */
-  --reserva-menu: 5.5rem;
+  --reserva-menu: 4.75rem;
 }
 
 /* Superfícies do navegador também vestem a paleta. */

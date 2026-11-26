@@ -40,6 +40,26 @@ const larguras = [...PASSOS.filter((w) => w < capa.width), capa.width];
     border-radius: var(--raio);
   }
 
+  .marca {
+    text-decoration: underline 3px transparent;
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 160ms ease-out;
+  }
+
+  .card:hover .marca {
+    text-decoration-color: var(--cor-destaque, currentColor);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .card :global(img) {
+      transition: translate 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .card:hover :global(img) {
+      translate: 0 -4px;
+    }
+  }
+
   .card:focus-visible {
     outline: var(--foco-largura) solid var(--cor-foco);
     outline-offset: var(--foco-afastamento);
