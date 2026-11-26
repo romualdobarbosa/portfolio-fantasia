@@ -125,6 +125,24 @@ test("package-lock.json fica fora da checagem de e-mail, mas não da lista priva
   });
 });
 
+test("licenças OFL das fontes ficam fora da checagem de e-mail, mas não da lista privada", () => {
+  comRepo({}, (dir) => {
+    mkdirSync(join(dir, "src/fantasias/bloco/fontes"), { recursive: true });
+    const ofl = join(dir, "src/fantasias/bloco/fontes/OFL-Exemplo.txt");
+    writeFileSync(ofl, `Copyright (c) 2015 Autor da Fonte (${proibido("autor")})\n`);
+    git(dir, "add", "-A");
+    git(dir, "commit", "-q", "-m", "fonte");
+    assert.equal(varrer(dir).codigo, 0);
+    assert.equal(varrer(dir, "--historico").codigo, 0);
+    // Fora de uma pasta fontes/, ou com outro nome, continua barrado.
+    writeFileSync(join(dir, "OFL-Solto.txt"), `${proibido("autor")}\n`);
+    assert.equal(varrer(dir).codigo, 1);
+    rmSync(join(dir, "OFL-Solto.txt"));
+    writeFileSync(ofl, `Copyright ${TERMO}\n`);
+    assert.equal(varrer(dir).codigo, 1);
+  });
+});
+
 test("sem a lista privada roda só a checagem de e-mail", () => {
   comRepo({ lista: false }, (dir) => {
     writeFileSync(join(dir, "a.md"), `${TERMO}\n`);

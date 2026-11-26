@@ -9,7 +9,9 @@
 //     para exemplo (example.com, .org, .net), usados no conteudo-demo.
 //     O package-lock.json fica fora da checagem de e-mail: é gerado e traz
 //     e-mails de mantenedores de pacotes (em avisos de "deprecated"). A lista
-//     privada continua valendo para ele.
+//     privada continua valendo para ele. O mesmo vale para as licenças OFL
+//     das fontes (fontes/OFL-*.txt): a licença exige o aviso de copyright
+//     intacto, e ele pode trazer o e-mail público do autor da fonte.
 //
 // Nunca imprime o que achou, só onde, para não vazar no log do CI.
 //
@@ -30,6 +32,11 @@ const EMAILS_PERMITIDOS = [
 ];
 
 const SEM_CHECAGEM_DE_EMAIL = new Set(["package-lock.json"]);
+const LICENCA_DE_FONTE = /(?:^|\/)fontes\/OFL-[^/]+\.txt$/;
+
+function semChecagemDeEmail(caminho) {
+  return SEM_CHECAGEM_DE_EMAIL.has(caminho) || LICENCA_DE_FONTE.test(caminho);
+}
 
 const modo = process.argv.includes("--historico")
   ? "historico"
@@ -76,7 +83,7 @@ function emailPermitido(email) {
 // Devolve o motivo do achado na linha, ou null.
 function checarLinha(linha, caminhoReal = "") {
   if (temTermo(linha)) return "termo da lista privada";
-  if (SEM_CHECAGEM_DE_EMAIL.has(caminhoReal)) return null;
+  if (semChecagemDeEmail(caminhoReal)) return null;
   for (const [email] of linha.matchAll(EMAIL)) {
     if (!emailPermitido(email)) return "e-mail fora da lista permitida";
   }
