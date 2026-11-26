@@ -4,7 +4,12 @@ import { Picture } from "astro:assets";
 
 interface Props {
   imagens: { src: ImageMetadata; alt: string }[];
-  /** A primeira imagem carrega na hora; as outras, sob demanda. */
+  /**
+   * As duas primeiras imagens carregam na hora: no celular, uma capa baixa
+   * deixa a segunda na primeira tela, e ela costuma ser o LCP. As outras,
+   * sob demanda. AVIF em qualidade 45 (o padrão é 50): pouca perda visível
+   * e cabe no orçamento de LCP com imagens de muita textura.
+   */
   prioridadePrimeira?: boolean;
 }
 const { imagens, prioridadePrimeira = true } = Astro.props;
@@ -23,10 +28,11 @@ function larguras(original: number): number[] {
         src={imagem.src}
         alt={imagem.alt}
         formats={["avif", "webp"]}
+        quality={45}
         widths={larguras(imagem.src.width)}
         sizes={`(min-width: ${imagem.src.width}px) ${imagem.src.width}px, 100vw`}
-        loading={i === 0 && prioridadePrimeira ? "eager" : "lazy"}
-        fetchpriority={i === 0 && prioridadePrimeira ? "high" : "auto"}
+        loading={i < 2 && prioridadePrimeira ? "eager" : "lazy"}
+        fetchpriority={i < 2 && prioridadePrimeira ? "high" : "auto"}
       />
     ))
   }
