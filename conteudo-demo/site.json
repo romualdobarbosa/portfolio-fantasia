@@ -1,0 +1,16 @@
+[
+  {
+    "id": "site",
+    "nome": "Designer de Exemplo",
+    "apelido": "Fusca",
+    "email": "contato@example.com",
+    "redes": [
+      { "rede": "Instagram", "url": "https://example.com/instagram" },
+      { "rede": "Behance", "url": "https://example.com/behance" }
+    ],
+    "sobre": [
+      "Designer gráfico que gosta de cor chapada, letra grande e coisa feita pra ser vista de longe.",
+      "Trabalha com identidade, embalagem e campanha, quase sempre para marca pequena com história boa."
+    ]
+  }
+]

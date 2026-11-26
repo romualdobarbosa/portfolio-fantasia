@@ -66,13 +66,13 @@ As artes já estão prontas em `conteudo/artes/` (privado, só área de passagem
 **Descrição:** Conferir na documentação do Astro instalado a API de content collections e de `loadEnv`. Escrever `src/content.config.ts` com as coleções `projetos` e `site`, lendo de `CONTEUDO_DIR` (padrão `conteudo-demo`). Acrescentar as validações que o schema sozinho não cobre: `ordem` repetida e texto a confirmar com `NOINDEX=false`. Criar o conteúdo de demonstração com três projetos fictícios, imagens geradas (sem direitos de terceiros) e `site.json`.
 
 **Critérios de aceite:**
-- [ ] `CONTEUDO_DIR=conteudo-demo` e o padrão sem variável leem o mesmo conteúdo; outro diretório troca o conteúdo
-- [ ] O build falha com mensagem que nomeia o projeto em cada caso: campo faltando, texto acima de 280 caracteres, imagem inexistente, `ordem` repetida, `textoConfirmado: false` com `NOINDEX=false`
-- [ ] Conteúdo de demonstração tem imagens de tamanhos diferentes (uma de 1920 px e uma menor) para exercitar a regra de nunca ampliar
+- [x] `CONTEUDO_DIR=conteudo-demo` e o padrão sem variável leem o mesmo conteúdo; outro diretório troca o conteúdo
+- [x] O build falha com mensagem que nomeia o projeto em cada caso: campo faltando, texto acima de 280 caracteres, imagem inexistente, `ordem` repetida, `textoConfirmado: false` com `NOINDEX=false`
+- [x] Conteúdo de demonstração tem imagens de tamanhos diferentes (uma de 1920 px e uma menor) para exercitar a regra de nunca ampliar
 
 **Verificação:**
-- [ ] `npm run build` passa com a demonstração
-- [ ] Cada caso de falha reproduzido com um diretório de conteúdo temporário no scratchpad
+- [x] `npm run build` passa com a demonstração
+- [x] Cada caso de falha reproduzido com um diretório de conteúdo temporário no scratchpad
 
 **Dependências:** tarefa 1
 

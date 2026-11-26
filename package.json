@@ -19,5 +19,9 @@
     "astro": "7.4.13",
     "typescript": "6.0.3"
   },
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "vite": "8.3.8"
+  }
 }

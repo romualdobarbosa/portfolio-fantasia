@@ -29,7 +29,7 @@ Detalhes, critérios e verificação de cada tarefa em `tasks/todo.md`.
 - [x] Revisão humana, depois primeiro commit e criação do repo `portfolio-fantasia` privado (só com autorização)
 
 ### Fase 2: Conteúdo e páginas neutras
-- [ ] Tarefa 3: Coleções de conteúdo com validações e conteúdo de demonstração
+- [x] Tarefa 3: Coleções de conteúdo com validações e conteúdo de demonstração
 - [ ] Tarefa 4: Página de projeto
 - [ ] Tarefa 5: Grid de projetos na home
 
