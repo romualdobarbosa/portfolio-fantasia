@@ -275,7 +275,7 @@ As artes já estão prontas em `conteudo/artes/` (privado, só área de passagem
 
 ### Checkpoint: Repositório público pronto
 - [x] `npm run verify` passa local e no CI
-- [ ] Revisão humana
+- [x] Revisão humana
 
 ---
 
