@@ -57,14 +57,16 @@ const { site } = Astro.props;
 
 <style>
   .abertura {
-    /* Nunca passa da altura da tela: o grid aparece no primeiro scroll. */
-    --altura: min(88svh, 52rem);
+    /* Cobre a tela inteira ao entrar; o grid só vem com o scroll. O espaço do
+       menu flutuante fica reservado embaixo para ele não cobrir a franja. */
+    --altura: calc(100svh - var(--reserva-menu));
     position: relative;
     overflow: hidden;
     display: grid;
     place-items: center;
-    max-height: 100svh;
+    height: 100svh;
     padding: var(--espaco-m);
+    padding-bottom: var(--reserva-menu);
     background: var(--cor-destaque);
   }
 

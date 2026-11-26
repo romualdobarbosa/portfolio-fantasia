@@ -19,9 +19,10 @@ test.describe("abertura com movimento", () => {
     if (await animada(page)) await expect(page.locator("[data-confete] span").first()).toBeAttached();
     const card = page.locator("[data-grid] [data-card]").first();
     const altura = page.viewportSize()!.height;
-    // O card começa a no máximo uma tela do topo.
+    // A abertura cobre a tela e o grid vem logo abaixo: o card começa a
+    // menos de uma tela e meia do topo, ao alcance de um scroll.
     const topo = await card.evaluate((el) => el.getBoundingClientRect().top);
-    expect(topo).toBeLessThanOrEqual(altura);
+    expect(topo).toBeLessThanOrEqual(altura * 1.5);
     // E o scroll não está travado pela abertura (quando há o que rolar).
     const rolavel = await page.evaluate(() => document.documentElement.scrollHeight > innerHeight);
     await page.mouse.move(10, 10);

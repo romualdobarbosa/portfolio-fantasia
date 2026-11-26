@@ -7,7 +7,9 @@ const projetos = (await getCollection("projetos")).sort((a, b) => a.data.ordem -
 
 <ul class="grid" data-grid>
   {
-    projetos.map((projeto, i) => (
+    // A abertura cobre a primeira tela: nenhuma capa nasce visível, todas
+    // carregam sob demanda.
+    projetos.map((projeto) => (
       <li>
         <CardProjeto
           href={`/projetos/${projeto.id}/`}
@@ -15,7 +17,6 @@ const projetos = (await getCollection("projetos")).sort((a, b) => a.data.ordem -
           produto={projeto.data.produto}
           capa={projeto.data.capa}
           capaAlt={projeto.data.capaAlt}
-          prioridade={i === 0}
         />
       </li>
     ))
