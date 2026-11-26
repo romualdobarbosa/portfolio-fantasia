@@ -1,23 +1,57 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 780" aria-hidden="true">
-  <!-- Estandarte provisório, desenhado a partir de uma referência gerada por IA.
-       Sem nome na arte: o nome entra como texto por cima. Camadas animadas pelas
-       classes estandarte-*. -->
+  <!-- Estandarte do Bloco do Fusca, paleta Urucum. Desenho original em código.
+       Sem nome na arte: "Bloco do Fusca" e o nome do designer entram como texto
+       por cima do miolo. Camadas animadas pelas classes estandarte-*.
+       Cores: urucum #d4521f, azul-tinta #1d2542, turquesa #18a39a, papel #faf7f2. -->
   <defs>
     <pattern id="franja" width="6" height="12" patternUnits="userSpaceOnUse">
       <rect width="3" height="12" fill="#18a39a"/>
     </pattern>
-    <polygon id="estrela" points="0.0,-9.0 2.2,-3.1 8.6,-2.8 3.6,1.2 5.3,7.3 0.0,3.8 -5.3,7.3 -3.6,1.2 -8.6,-2.8 -2.2,-3.1" fill="#faf7f2"/>
-    <path id="gota" d="M0 -9 C5 -2 6 3 0 9 C-6 3 -5 -2 0 -9 Z"/>
-    <g id="sombrinha">
-      <path d="M0 0 L-16.0 0.0 A16 16 0 0 1 -14.8 -6.1 Z" fill="#1d2542"/>
-      <path d="M0 0 L-14.8 -6.1 A16 16 0 0 1 -11.3 -11.3 Z" fill="#faf7f2"/>
-      <path d="M0 0 L-11.3 -11.3 A16 16 0 0 1 -6.1 -14.8 Z" fill="#18a39a"/>
-      <path d="M0 0 L-6.1 -14.8 A16 16 0 0 1 -0.0 -16.0 Z" fill="#d4521f"/>
-      <path d="M0 0 L-0.0 -16.0 A16 16 0 0 1 6.1 -14.8 Z" fill="#1d2542"/>
-      <path d="M0 0 L6.1 -14.8 A16 16 0 0 1 11.3 -11.3 Z" fill="#faf7f2"/>
-      <path d="M0 0 L11.3 -11.3 A16 16 0 0 1 14.8 -6.1 Z" fill="#18a39a"/>
-      <path d="M0 0 L14.8 -6.1 A16 16 0 0 1 16.0 -0.0 Z" fill="#d4521f"/>
-      <path d="M0 0 V14 a3 3 0 0 1 -6 0" fill="none" stroke="#faf7f2" stroke-width="2"/>
+
+    <!-- Instrumentos e música, desenhados no mesmo traço de 3 px. -->
+    <g id="pandeiro">
+      <circle r="14" fill="#d4521f" stroke="#faf7f2" stroke-width="3"/>
+      <circle r="7" fill="#faf7f2"/>
+      <rect x="-3" y="-17" width="6" height="6" rx="1" fill="#18a39a"/>
+      <rect x="-3" y="11" width="6" height="6" rx="1" fill="#18a39a"/>
+      <rect x="-17" y="-3" width="6" height="6" rx="1" fill="#18a39a"/>
+      <rect x="11" y="-3" width="6" height="6" rx="1" fill="#18a39a"/>
+    </g>
+    <g id="surdo">
+      <rect x="-13" y="-10" width="26" height="22" fill="#d4521f"/>
+      <path d="M-13 -4 L0 6 L13 -4 M-13 8 L0 -2 L13 8" fill="none" stroke="#faf7f2" stroke-width="2"/>
+      <ellipse cy="-10" rx="13" ry="4.5" fill="#faf7f2" stroke="#18a39a" stroke-width="2"/>
+      <ellipse cy="12" rx="13" ry="4.5" fill="#d4521f"/>
+    </g>
+    <g id="agogo">
+      <path d="M-7 10 C-7 20 7 20 7 10" fill="none" stroke="#faf7f2" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-15 -16 L-1 -16 L-5 10 L-9 10 Z" fill="#18a39a"/>
+      <ellipse cx="-8" cy="-16" rx="7" ry="2.5" fill="#faf7f2"/>
+      <path d="M2 -8 L14 -8 L9 10 L5 10 Z" fill="#d4521f"/>
+      <ellipse cx="8" cy="-8" rx="6" ry="2.2" fill="#faf7f2"/>
+    </g>
+    <g id="cavaquinho" transform="rotate(-25)">
+      <rect x="-2.5" y="-22" width="5" height="18" fill="#faf7f2"/>
+      <rect x="-4" y="-28" width="8" height="7" rx="1.5" fill="#18a39a"/>
+      <circle cy="2" r="8" fill="#d4521f"/>
+      <circle cy="12" r="10" fill="#d4521f"/>
+      <circle cy="5" r="3" fill="#1d2542"/>
+    </g>
+    <g id="disco">
+      <circle r="14" fill="#1d2542" stroke="#faf7f2" stroke-width="3"/>
+      <circle r="9" fill="none" stroke="#faf7f2" stroke-width="1.5"/>
+      <circle r="5" fill="#d4521f"/>
+      <circle r="1.5" fill="#faf7f2"/>
+    </g>
+    <g id="nota">
+      <ellipse cx="-4" cy="10" rx="6" ry="4.5" transform="rotate(-20 -4 10)" fill="#18a39a"/>
+      <path d="M1.5 9 V-14 C6 -10 12 -8 10 0" fill="none" stroke="#18a39a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="colcheias">
+      <ellipse cx="-9" cy="10" rx="5.5" ry="4" transform="rotate(-20 -9 10)" fill="#faf7f2"/>
+      <ellipse cx="9" cy="7" rx="5.5" ry="4" transform="rotate(-20 9 7)" fill="#faf7f2"/>
+      <path d="M-4 9 V-12 L14 -15 V6" fill="none" stroke="#faf7f2" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M-4 -6 L14 -9" stroke="#faf7f2" stroke-width="3"/>
     </g>
   </defs>
 
@@ -31,15 +65,40 @@
     <polygon points="110,195 490,195 490,590 300,715 110,590" fill="#18a39a"/>
     <polygon points="118,203 482,203 482,586 300,705 118,586" fill="#1d2542"/>
     <polygon points="168,253 432,253 432,560 300,648 168,560" fill="#faf7f2" stroke="#18a39a" stroke-width="4"/>
+
+    <!-- Emblema: o Fusca, de lado, no alto do miolo. -->
+    <g class="estandarte-emblema" transform="translate(235 262) scale(1.3)">
+      <path d="M8 38 C8 27 17 23 25 21 C31 9 43 4 55 4 C69 4 78 11 84 21 C92 23 96 30 96 38 Z" fill="#1d2542"/>
+      <path d="M34 21 C38 12 45 9 52 9 L52 21 Z" fill="#faf7f2"/>
+      <path d="M57 9 C65 9 71 13 75 21 L57 21 Z" fill="#faf7f2"/>
+      <path d="M4 38 H100" stroke="#1d2542" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="25" cy="39" r="10" fill="#1d2542" stroke="#faf7f2" stroke-width="3"/>
+      <circle cx="25" cy="39" r="3.5" fill="#d4521f"/>
+      <circle cx="78" cy="39" r="10" fill="#1d2542" stroke="#faf7f2" stroke-width="3"/>
+      <circle cx="78" cy="39" r="3.5" fill="#d4521f"/>
+      <circle cx="91" cy="28" r="2.5" fill="#d4521f"/>
+    </g>
+
     <g class="estandarte-ornamentos">
-      <use href="#sombrinha" x="143" y="236"/>
-      <use href="#sombrinha" x="457" y="236"/>
-      <use href="#estrela" x="143" y="300"/> <use href="#estrela" x="457" y="300"/> <use href="#estrela" x="143" y="440"/> <use href="#estrela" x="457" y="440"/> <use href="#estrela" x="143" y="555"/> <use href="#estrela" x="457" y="555"/> <use href="#estrela" x="225" y="228"/> <use href="#estrela" x="375" y="228"/> <use href="#estrela" x="220" y="640"/> <use href="#estrela" x="380" y="640"/>
-      <use href="#gota" transform="translate(134 370) rotate(-30)" fill="#d4521f"/> <use href="#gota" transform="translate(143 364) rotate(0)" fill="#faf7f2"/> <use href="#gota" transform="translate(152 370) rotate(30)" fill="#18a39a"/> <use href="#gota" transform="translate(448 370) rotate(-30)" fill="#d4521f"/> <use href="#gota" transform="translate(457 364) rotate(0)" fill="#faf7f2"/> <use href="#gota" transform="translate(466 370) rotate(30)" fill="#18a39a"/> <use href="#gota" transform="translate(134 500) rotate(-30)" fill="#d4521f"/> <use href="#gota" transform="translate(143 494) rotate(0)" fill="#faf7f2"/> <use href="#gota" transform="translate(152 500) rotate(30)" fill="#18a39a"/> <use href="#gota" transform="translate(448 500) rotate(-30)" fill="#d4521f"/> <use href="#gota" transform="translate(457 494) rotate(0)" fill="#faf7f2"/> <use href="#gota" transform="translate(466 500) rotate(30)" fill="#18a39a"/> <use href="#gota" transform="translate(291 690) rotate(-30)" fill="#d4521f"/> <use href="#gota" transform="translate(300 684) rotate(0)" fill="#faf7f2"/> <use href="#gota" transform="translate(309 690) rotate(30)" fill="#18a39a"/>
-      <path d="M190 228 q10 -10 20 0" fill="none" stroke="#18a39a" stroke-width="5" stroke-linecap="round"/>
-      <path d="M390 228 q10 -10 20 0" fill="none" stroke="#18a39a" stroke-width="5" stroke-linecap="round"/>
-      <path d="M160 600 q12 -14 24 0 t24 0 t24 0 t24 0" fill="none" stroke="#18a39a" stroke-width="5" stroke-linecap="round" transform="rotate(33 160 600)"/>
-      <path d="M440 600 q-12 -14 -24 0 t-24 0 t-24 0 t-24 0" fill="none" stroke="#18a39a" stroke-width="5" stroke-linecap="round" transform="rotate(-33 440 600)"/>
+      <!-- Faixa de cima -->
+      <use href="#disco" x="205" y="230"/>
+      <use href="#colcheias" x="300" y="228"/>
+      <use href="#disco" x="395" y="230"/>
+      <!-- Laterais, espelhadas em ritmo, não em desenho -->
+      <use href="#pandeiro" x="143" y="290"/>
+      <use href="#nota" x="143" y="350"/>
+      <use href="#cavaquinho" x="143" y="414"/>
+      <use href="#disco" x="143" y="480"/>
+      <use href="#surdo" x="143" y="540"/>
+      <use href="#disco" x="457" y="290"/>
+      <use href="#agogo" x="457" y="354"/>
+      <use href="#nota" x="457" y="414"/>
+      <use href="#pandeiro" x="457" y="480"/>
+      <use href="#colcheias" x="457" y="542"/>
+      <!-- Ponta de baixo -->
+      <use href="#nota" x="205" y="610"/>
+      <use href="#pandeiro" x="300" y="676"/>
+      <use href="#nota" x="395" y="610"/>
     </g>
   </g>
 

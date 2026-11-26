@@ -14,7 +14,10 @@ const { site } = Astro.props;
 <header class="abertura" data-abertura>
   <div class="estandarte" data-estandarte>
     <Estandarte class="arte" />
-    <h1 class="nome">{site.nome}</h1>
+    <h1 class="nome">
+      <span class="bloco">Bloco do {site.apelido}</span>
+      <span class="pessoa">{site.nome}</span>
+    </h1>
   </div>
   <div class="confete" data-confete aria-hidden="true"></div>
 </header>
@@ -84,21 +87,33 @@ const { site } = Astro.props;
     height: auto;
   }
 
-  /* O nome fica no miolo de papel do estandarte (coordenadas do viewBox). */
+  /* "Bloco do Fusca" e o nome ficam no miolo de papel, abaixo do Fusca
+     desenhado no estandarte (coordenadas do viewBox). */
   .nome {
     position: absolute;
-    inset: 33% 29% 30%;
-    display: grid;
-    place-items: center;
+    inset: 43.5% 29% 30%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35em;
     margin: 0;
-    color: var(--cor-destaque);
     font-family: var(--fonte-titulo);
-    font-size: 9.5cqi;
     font-weight: var(--peso-titulo);
     line-height: 1.05;
     text-align: center;
     text-wrap: balance;
     overflow-wrap: anywhere;
+  }
+
+  .bloco {
+    color: var(--cor-texto);
+    font-size: 5.2cqi;
+  }
+
+  .pessoa {
+    color: var(--cor-destaque);
+    font-size: 9.5cqi;
   }
 
   .confete {
