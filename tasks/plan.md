@@ -50,11 +50,11 @@ Detalhes, critérios e verificação de cada tarefa em `tasks/todo.md`.
 
 ### Fase 4: Qualidade e CI público
 - [x] Tarefa 10: Lighthouse CI com os orçamentos da spec
-- [ ] Tarefa 11: CI público no GitHub Actions
+- [x] Tarefa 11: CI público no GitHub Actions
 
 ### Checkpoint: Repositório público pronto
-- [ ] `npm run verify` passa local e no CI
-- [ ] `git clone`, `npm install` e `npm run dev` funcionam sem `.env`
+- [x] `npm run verify` passa local e no CI
+- [x] `git clone`, `npm install` e `npm run dev` funcionam sem `.env`
 
 ### Fase 5: Conteúdo real e deploy
 - [ ] Tarefa 12: Conteúdo real dos seis projetos no repositório privado

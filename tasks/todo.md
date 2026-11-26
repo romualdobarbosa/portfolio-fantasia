@@ -257,12 +257,12 @@ As artes já estão prontas em `conteudo/artes/` (privado, só área de passagem
 **Descrição:** Escrever `.github/workflows/ci.yml` rodando em todo push a varredura genérica, tipos, build, Playwright e Lighthouse com o conteúdo de demonstração, sem segredo nenhum e sem enviar artefato com conteúdo real (não há nenhum lá).
 
 **Critérios de aceite:**
-- [ ] Workflow verde no primeiro push autorizado
+- [x] Workflow verde no primeiro push autorizado
 - [x] Nenhum `secrets.` no arquivo
 - [x] Node 22 e cache de npm
 
 **Verificação:**
-- [ ] Execução verde no GitHub (`gh run watch`)
+- [x] Execução verde no GitHub (`gh run watch`)
 - [x] Clone limpo num diretório temporário: `npm install` e `npm run dev` sobem sem `.env`
 
 **Dependências:** tarefa 10
@@ -274,7 +274,7 @@ As artes já estão prontas em `conteudo/artes/` (privado, só área de passagem
 ---
 
 ### Checkpoint: Repositório público pronto
-- [ ] `npm run verify` passa local e no CI
+- [x] `npm run verify` passa local e no CI
 - [ ] Revisão humana
 
 ---
