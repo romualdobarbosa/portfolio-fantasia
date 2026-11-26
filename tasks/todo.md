@@ -287,12 +287,14 @@ As artes já estão prontas em `conteudo/artes/` (privado, só área de passagem
 
 **Critérios de aceite:**
 - [ ] `CONTEUDO_DIR=conteudo npm run build` passa
-- [ ] Todo texto chutado com `textoConfirmado: false`
-- [ ] Nenhum arquivo de `conteudo/` aparece no `git status` do público
+- [x] Todo texto chutado com `textoConfirmado: false`
+- [x] Nenhum arquivo de `conteudo/` aparece no `git status` do público
 
 **Verificação:**
-- [ ] `CONTEUDO_DIR=conteudo npm run test:e2e` e `npm run test:lh` com conteúdo real
-- [ ] Conferência visual dos seis projetos no celular
+- [x] `CONTEUDO_DIR=conteudo npm run test:e2e` e `npm run test:lh` com conteúdo real
+- [x] Conferência visual dos seis projetos no celular
+
+**Nota (26/11/2026):** conteúdo montado e commitado no repositório privado. Falta a foto real do Sobre, que não existe em lugar nenhum; build, e2e e Lighthouse passaram com uma foto substituta temporária. Pendências de texto e crédito anotadas em `conteudo/docs/notas.md`.
 
 **Dependências:** checkpoint da fase 4
 
