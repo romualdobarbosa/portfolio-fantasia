@@ -39,9 +39,11 @@ const { email } = Astro.props;
     border-radius: 999px;
   }
 
-  /* A ação principal (falar com o designer) leva o acento. */
+  /* A ação principal (falar com o designer) leva o acento num fio, não na
+     letra: turquesa nunca vira texto pequeno. */
   a[data-email] {
-    color: var(--cor-acento);
+    text-decoration: underline 2px var(--cor-acento);
+    text-underline-offset: 0.3em;
   }
 
   a:hover {
