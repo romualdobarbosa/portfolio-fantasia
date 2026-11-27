@@ -53,7 +53,8 @@
   --cor-rodape-fundo: #1d2542;
   --cor-rodape-texto: #faf7f2;
   /* Ilustrações em stencil sobre o urucum: duas tintas de azul chapadas.
-     O claro é provisório (27/11), escolhido a olho sobre o urucum. */
+     O claro foi aprovado em 27/11: o par complementar com o urucum é o
+     que dá o destaque. */
   --cor-stencil-escuro: #1d2542;
   --cor-stencil-claro: #6f86c4;
   --fonte-texto: "Hanken Grotesk", system-ui, sans-serif;
