@@ -58,7 +58,7 @@ Detalhes, critérios e verificação de cada tarefa em `tasks/todo.md`.
 
 ### Fase 5: Conteúdo real e deploy
 - [x] Tarefa 12: Conteúdo real dos seis projetos no repositório privado
-- [ ] Tarefa 13: Workflow de deploy no repositório privado
+- [x] Tarefa 13: Workflow de deploy no repositório privado
 
 ### Checkpoint: Site provisório no ar
 - [x] Site no `*.pages.dev` com `noindex`, publicado pelo CI privado
