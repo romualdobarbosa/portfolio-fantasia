@@ -14,7 +14,7 @@
     "privacidade": "node scripts/checar-privacidade.mjs",
     "test:unit": "node --test \"tests/unit/*.test.mjs\"",
     "test:e2e": "playwright test",
-    "test:lh": "lhci autorun",
+    "test:lh": "lhci autorun && node scripts/resumo-lighthouse.mjs",
     "verify": "npm run privacidade && npm run check && npm run test:unit && npm run build && npm run test:e2e && npm run test:lh"
   },
   "dependencies": {

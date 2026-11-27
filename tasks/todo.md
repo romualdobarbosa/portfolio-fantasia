@@ -344,7 +344,7 @@ As artes já estão prontas em `conteudo/artes/` (privado, só área de passagem
 
 **Verificação:**
 - [x] `npm run privacidade` passa com a lista privada
-- [ ] Leitura humana dos docs
+- [x] Leitura humana dos docs
 
 **Dependências:** nenhuma técnica; melhor depois da fase 5, quando as decisões já foram testadas
 
