@@ -20,7 +20,7 @@ Cada decisão que pesou tem um registro curto em `docs/decisoes/`, com o motivo 
 - [Fantasia trocável](docs/decisoes/0006-fantasia-trocavel.md)
 - [Animação sem biblioteca](docs/decisoes/0007-animacao-sem-biblioteca.md)
 
-A parte mais trabalhosa foi a privacidade. Como o site era surpresa e o código ia virar público, nada do designer podia aparecer aqui, nem no histórico. Por isso são dois repositórios, o deploy sai do privado (logs de Actions de repositório público são públicos) e um hook de pre-commit varre cada commit atrás de termos de uma lista que só existe no privado.
+Boa parte das decisões gira em torno da privacidade. Como o site era surpresa e o código ia virar público, nada do designer podia aparecer aqui, nem no histórico. Por isso são dois repositórios, o deploy sai do privado (logs de Actions de repositório público são públicos) e um hook de pre-commit varre cada commit atrás de termos de uma lista que só existe no privado.
 
 A ideia original e a pesquisa de portfólios que veio antes do código estão em [`docs/ideia.md`](docs/ideia.md) e [`docs/pesquisa-portfolios.md`](docs/pesquisa-portfolios.md). O vocabulário do projeto (fantasia, moldura, estandarte e o resto) está no [`GLOSSARY.md`](GLOSSARY.md), e a especificação completa no [`SPEC.md`](SPEC.md).
 
@@ -60,11 +60,15 @@ Lighthouse em perfil de celular, com o conteúdo real, mediana de três execuç�
 
 | Página | Desempenho | Acessibilidade | Boas práticas | LCP | CLS | TBT |
 |---|---|---|---|---|---|---|
-| Home | XX | XX | XX | XX | XX | XX |
-| Página de projeto | XX | XX | XX | XX | XX | XX |
-| Sobre | XX | XX | XX | XX | XX | XX |
+| Home | 98 | 100 | 100 | 0,77 s | 0,001 | 169 ms |
+| Página de projeto | 98 | 100 | 100 | 2,34 s | 0,003 | 0 ms |
+| Sobre | 100 | 100 | 100 | 1,51 s | 0,003 | 0 ms |
 
 O orçamento, que barra o deploy, é desempenho de pelo menos 90, acessibilidade e boas práticas de pelo menos 95, LCP de até 2,5 s, CLS de até 0,1 e TBT de até 200 ms.
+
+## Como foi feito
+
+Fiz o site com o Claude Code, usando o estojo, o meu próprio conjunto de skills pra agentes (design, revisão de código, testes e escrita, entre outras). Por isso os commits aparecem com coautoria do Claude.
 
 ## Stack
 

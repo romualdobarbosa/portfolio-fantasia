@@ -66,8 +66,8 @@ Detalhes, critérios e verificação de cada tarefa em `tasks/todo.md`.
 - [x] Teste manual no celular real, abrindo pelo WhatsApp, em 4G
 
 ### Fase 6: Case
-- [ ] Tarefa 14: Registros de decisão e docs anonimizados
-- [ ] Tarefa 15: README para recrutador
+- [x] Tarefa 14: Registros de decisão e docs anonimizados
+- [x] Tarefa 15: README para recrutador
 
 ### Checkpoint: Pronto para a entrega
 - [ ] Critérios de sucesso 1 a 18 conferidos um a um (o 12 e o domínio dependem do dia da entrega)

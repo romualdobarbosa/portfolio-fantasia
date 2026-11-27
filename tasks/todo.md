@@ -359,13 +359,13 @@ As artes já estão prontas em `conteudo/artes/` (privado, só área de passagem
 **Descrição:** Escrever o `README.md` com o problema, o conceito, as decisões técnicas (com link para os registros), como rodar com o conteúdo de demonstração e os números do Lighthouse. Sem link do site até a entrega. Passar pela skill `voz-romualdo`.
 
 **Critérios de aceite:**
-- [ ] Os passos de rodar funcionam num clone limpo
-- [ ] Números do Lighthouse iguais aos do último CI
-- [ ] Texto revisado pela `voz-romualdo`
+- [x] Os passos de rodar funcionam num clone limpo
+- [x] Números do Lighthouse iguais aos do último CI
+- [x] Texto revisado pela `voz-romualdo`
 
 **Verificação:**
-- [ ] Seguir o README do zero num diretório temporário
-- [ ] `npm run privacidade` passa
+- [x] Seguir o README do zero num diretório temporário
+- [x] `npm run privacidade` passa
 
 **Dependências:** tarefa 14
 
