@@ -63,7 +63,7 @@ Detalhes, critérios e verificação de cada tarefa em `tasks/todo.md`.
 ### Checkpoint: Site provisório no ar
 - [x] Site no `*.pages.dev` com `noindex`, publicado pelo CI privado
 - [x] Lighthouse dentro dos orçamentos com conteúdo real
-- [ ] Teste manual no celular real, abrindo pelo WhatsApp, em 4G
+- [x] Teste manual no celular real, abrindo pelo WhatsApp, em 4G
 
 ### Fase 6: Case
 - [ ] Tarefa 14: Registros de decisão e docs anonimizados
