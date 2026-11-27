@@ -1,0 +1,33 @@
+---
+// Enfeite da 404: a jangada que perdeu o rumo, balançando no mar.
+import Stencil from "./Stencil.astro";
+---
+
+<Stencil nome="jangada" class="jangada" />
+
+<style>
+  :global(.jangada) {
+    --h: clamp(10rem, 30vw, 16rem);
+    display: block;
+    margin-top: var(--espaco-g);
+    transform-origin: 50% 85%;
+  }
+
+  /* Balança devagar e pouco, como barco parado. Sem fim, mas só aqui. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.jangada) {
+      animation: mar 3600ms ease-in-out infinite;
+    }
+  }
+
+  @keyframes mar {
+    25% {
+      rotate: 3deg;
+      translate: 0 -0.25rem;
+    }
+    75% {
+      rotate: -2.5deg;
+      translate: 0 0.15rem;
+    }
+  }
+</style>

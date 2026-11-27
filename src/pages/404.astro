@@ -1,8 +1,10 @@
 ---
 import { getEntry } from "astro:content";
+import { fantasia } from "../fantasias/ativa";
 import Base from "../layouts/Base.astro";
 
 const site = (await getEntry("site", "site"))!.data;
+const { Perdido } = fantasia;
 ---
 
 <Base titulo={`Página não encontrada | ${site.nome}`} descricao="Esta página não existe.">
@@ -10,6 +12,7 @@ const site = (await getEntry("site", "site"))!.data;
     <h1>Página não encontrada</h1>
     <p>O endereço não leva a nenhuma página daqui.</p>
     <a href="/#projetos" data-voltar>Ver os projetos</a>
+    {Perdido && <Perdido />}
   </main>
 </Base>
 

@@ -29,6 +29,8 @@ export interface Fantasia {
   /** Primeira seção da home. */
   Abertura: Componente<{ site: Site }>;
   Sobre: Componente<{ site: Site; artes: Artes }>;
+  /** Enfeite opcional da página 404, ao lado do aviso. */
+  Perdido?: Componente<Record<string, never>>;
   /** Cartaz da prévia de link (Open Graph): SVG de 1200x630, virado PNG no build. */
   cartaz: (site: Site) => string;
 }
