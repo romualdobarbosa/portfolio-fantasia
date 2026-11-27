@@ -21,6 +21,8 @@ const brutos = import.meta.glob<string>("./ilustracoes/*-claro.svg", {
 
 // Ordem = ordem de pintura (o de trás primeiro). Posição e tempo no CSS.
 const nomes = [
+  "trompetista",
+  "surdista",
   "boneco-de-olinda",
   "cavaquinista",
   "pandeirista",
@@ -29,6 +31,9 @@ const nomes = [
   "trombonista",
   "notas",
   "serpentina",
+  "caixa",
+  "agogo",
+  "sombrinha-de-frevo",
 ];
 
 const figuras = nomes.map((nome) => {
@@ -129,6 +134,36 @@ const figuras = nomes.map((nome) => {
       bottom: auto;
       left: calc(50% + var(--larg) / 2 + 4vw);
     }
+    /* Segunda fileira: atrás, menores e mais altos, como quem vem depois. */
+    .f-trompetista {
+      --h: 42svh;
+      bottom: 16svh;
+      /* Em telas mais estreitas que 2:1, para antes da borda. */
+      right: min(50% + var(--larg) / 2 + 23vw, 100% - 24svh);
+    }
+    .f-surdista {
+      --h: 42svh;
+      bottom: 18svh;
+      left: min(50% + var(--larg) / 2 + 23vw, 100% - 26svh);
+    }
+    .f-caixa {
+      --h: 12svh;
+      top: 27svh;
+      bottom: auto;
+      left: calc(50% + var(--larg) / 2 + 9vw);
+    }
+    .f-agogo {
+      --h: 11svh;
+      top: 25svh;
+      bottom: auto;
+      right: calc(50% + var(--larg) / 2 + 1vw);
+    }
+    .f-sombrinha-de-frevo {
+      --h: 18svh;
+      top: 4svh;
+      bottom: auto;
+      right: calc(50% + var(--larg) / 2 + 17vw);
+    }
   }
 
   /* Retrato: sem laterais. Objetos na faixa de cima, dois músicos na de
@@ -179,9 +214,22 @@ const figuras = nomes.map((nome) => {
   .f-alfaieiro {
     --atraso: 550ms;
   }
+  .f-trompetista,
+  .f-surdista {
+    --atraso: 610ms;
+  }
   .f-notas,
   .f-serpentina {
     --atraso: 950ms;
+  }
+  .f-caixa {
+    --atraso: 1000ms;
+  }
+  .f-agogo {
+    --atraso: 1040ms;
+  }
+  .f-sombrinha-de-frevo {
+    --atraso: 1080ms;
   }
 
   .f-pandeirista {
@@ -208,8 +256,27 @@ const figuras = nomes.map((nome) => {
     --ginga: 1200ms;
     --balanco: 1.5deg;
   }
+  .f-trompetista {
+    --ginga: 1300ms;
+    --balanco: 1.8deg;
+  }
+  .f-surdista {
+    --ginga: 1100ms;
+    --balanco: 1.3deg;
+  }
   .f-notas {
     --ginga: 2300ms;
+  }
+  .f-caixa {
+    --ginga: 2500ms;
+  }
+  .f-agogo {
+    --ginga: 2100ms;
+    --giro: -4deg;
+  }
+  .f-sombrinha-de-frevo {
+    --ginga: 1600ms;
+    --giro: 9deg;
   }
   .f-serpentina {
     --ginga: 2700ms;
@@ -223,7 +290,11 @@ const figuras = nomes.map((nome) => {
     }
 
     .f-notas,
-    .f-serpentina {
+    .f-serpentina,
+    .f-caixa,
+    .f-agogo,
+    .f-sombrinha-de-frevo {
+      transform-origin: 50% 50%;
       animation:
         aparece 500ms ease-out var(--atraso) both,
         flutua var(--ginga) ease-in-out calc(var(--atraso) + 500ms) infinite alternate;
@@ -258,9 +329,12 @@ const figuras = nomes.map((nome) => {
     }
   }
 
+  /* --giro só nos objetos que dançam: a sombrinha vai e volta como no
+     passo do frevo, o agogô inclina pouco. Os outros só sobem e descem. */
   @keyframes flutua {
     to {
       translate: 0 -0.6rem;
+      rotate: var(--giro, 0deg);
     }
   }
 </style>
