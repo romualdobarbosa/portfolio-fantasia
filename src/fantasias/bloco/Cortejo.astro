@@ -1,0 +1,266 @@
+---
+// Cortejo da abertura: músicos e objetos em stencil, de duas camadas (claro
+// embaixo, escuro por cima), em volta do estandarte. Cada camada é uma
+// máscara CSS pintada pelos tokens, então a cor não fica no arquivo e a
+// animação mexe só em transform e opacidade (roda no compositor).
+// O endereço da máscara vai entre aspas: arquivo pequeno vira data: URI
+// embutido pelo Vite, e sem aspas ele quebra o url().
+// As artes estão em ./ilustracoes/, separadas por
+// scripts/ilustracoes/separar-camadas.mjs.
+
+const urls = import.meta.glob<string>("./ilustracoes/*.svg", {
+  query: "?url",
+  import: "default",
+  eager: true,
+});
+const brutos = import.meta.glob<string>("./ilustracoes/*-claro.svg", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+
+// Ordem = ordem de pintura (o de trás primeiro). Posição e tempo no CSS.
+const nomes = [
+  "boneco-de-olinda",
+  "cavaquinista",
+  "pandeirista",
+  "alfaieiro",
+  "tubista",
+  "trombonista",
+  "notas",
+  "serpentina",
+];
+
+const figuras = nomes.map((nome) => {
+  const bruto = brutos[`./ilustracoes/${nome}-claro.svg`];
+  const viewBox = bruto?.match(/viewBox="[\d.]+ [\d.]+ ([\d.]+) ([\d.]+)"/);
+  if (!viewBox) throw new Error(`Cortejo: ilustração ${nome} sem viewBox`);
+  return {
+    nome,
+    proporcao: `${viewBox[1]} / ${viewBox[2]}`,
+    claro: urls[`./ilustracoes/${nome}-claro.svg`],
+    escuro: urls[`./ilustracoes/${nome}-escuro.svg`],
+  };
+});
+---
+
+<div class="cortejo" aria-hidden="true">
+  {
+    figuras.map((f) => (
+      <div
+        class:list={["figura", `f-${f.nome}`]}
+        style={`--proporcao: ${f.proporcao}; --mascara-claro: url(${JSON.stringify(f.claro)}); --mascara-escuro: url(${JSON.stringify(f.escuro)})`}
+      >
+        <span class="claro" />
+        <span class="escuro" />
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .cortejo {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .figura {
+    position: absolute;
+    display: none;
+    height: var(--h);
+    aspect-ratio: var(--proporcao);
+    transform-origin: 50% 100%;
+  }
+
+  .figura span {
+    position: absolute;
+    inset: 0;
+    mask: var(--mascara-claro) center / contain no-repeat;
+    background: var(--cor-stencil-claro);
+  }
+
+  .figura .escuro {
+    mask-image: var(--mascara-escuro);
+    background: var(--cor-stencil-escuro);
+  }
+
+  /* Paisagem: o cortejo ocupa as laterais. Cada figura se ancora na borda
+     do estandarte (--larg, definido na abertura), então acompanha a tela. */
+  @media (orientation: landscape) {
+    .figura {
+      display: block;
+      bottom: 0;
+    }
+
+    .f-pandeirista {
+      --h: 50svh;
+      right: calc(50% + var(--larg) / 2 - 3rem);
+    }
+    .f-boneco-de-olinda {
+      --h: 68svh;
+      right: calc(50% + var(--larg) / 2 + 7vw);
+    }
+    .f-cavaquinista {
+      --h: 36svh;
+      right: calc(50% + var(--larg) / 2 + 17vw);
+    }
+    .f-trombonista {
+      --h: 48svh;
+      left: calc(50% + var(--larg) / 2 - 2rem);
+    }
+    .f-tubista {
+      --h: 54svh;
+      left: calc(50% + var(--larg) / 2 + 9vw);
+    }
+    .f-alfaieiro {
+      --h: 44svh;
+      left: calc(50% + var(--larg) / 2 + 15vw);
+    }
+    .f-notas {
+      --h: 15svh;
+      top: 8svh;
+      bottom: auto;
+      right: calc(50% + var(--larg) / 2 + 5vw);
+    }
+    .f-serpentina {
+      --h: 19svh;
+      top: 6svh;
+      bottom: auto;
+      left: calc(50% + var(--larg) / 2 + 4vw);
+    }
+  }
+
+  /* Retrato: sem laterais. Objetos na faixa de cima, dois músicos na de
+     baixo, meio escondidos atrás do estandarte. */
+  @media (orientation: portrait) {
+    .f-notas,
+    .f-serpentina,
+    .f-pandeirista,
+    .f-trombonista {
+      display: block;
+    }
+    .f-notas {
+      --h: 12svh;
+      top: 3svh;
+      left: 5%;
+    }
+    .f-serpentina {
+      --h: 13svh;
+      top: 2svh;
+      right: 5%;
+    }
+    .f-pandeirista {
+      --h: 27svh;
+      bottom: var(--reserva-menu);
+      left: -6%;
+    }
+    .f-trombonista {
+      --h: 25svh;
+      bottom: var(--reserva-menu);
+      right: -14%;
+    }
+  }
+
+  /* Coreografia. O estandarte é o protagonista: desenrola de 0 a 800 ms.
+     Os músicos sobem pro cortejo enquanto ele balança, de dentro pra fora,
+     os dois lados juntos e com intervalos que encurtam. Objetos só aparecem
+     (fade, sem deslocamento) quando o nome já está lá. Depois, cada um
+     ginga no próprio tempo, devagar e pouco. */
+  .f-pandeirista,
+  .f-trombonista {
+    --atraso: 350ms;
+  }
+  .f-boneco-de-olinda,
+  .f-tubista {
+    --atraso: 470ms;
+  }
+  .f-cavaquinista,
+  .f-alfaieiro {
+    --atraso: 550ms;
+  }
+  .f-notas,
+  .f-serpentina {
+    --atraso: 950ms;
+  }
+
+  .f-pandeirista {
+    --ginga: 1150ms;
+    --balanco: 1.6deg;
+  }
+  .f-trombonista {
+    --ginga: 1250ms;
+    --balanco: 1.4deg;
+  }
+  .f-boneco-de-olinda {
+    --ginga: 1700ms;
+    --balanco: 2.2deg;
+  }
+  .f-tubista {
+    --ginga: 1350ms;
+    --balanco: 1.2deg;
+  }
+  .f-cavaquinista {
+    --ginga: 1450ms;
+    --balanco: 1deg;
+  }
+  .f-alfaieiro {
+    --ginga: 1200ms;
+    --balanco: 1.5deg;
+  }
+  .f-notas {
+    --ginga: 2300ms;
+  }
+  .f-serpentina {
+    --ginga: 2700ms;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .figura {
+      animation:
+        sobe 700ms cubic-bezier(0.16, 1, 0.3, 1) var(--atraso) both,
+        ginga calc(var(--ginga) * 2) ease-in-out calc(var(--atraso) + 700ms) infinite;
+    }
+
+    .f-notas,
+    .f-serpentina {
+      animation:
+        aparece 500ms ease-out var(--atraso) both,
+        flutua var(--ginga) ease-in-out calc(var(--atraso) + 500ms) infinite alternate;
+    }
+
+    /* Fora da tela, para: nada gira à toa enquanto se vê o grid. */
+    :global([data-abertura][data-fora]) .figura {
+      animation-play-state: paused;
+    }
+  }
+
+  @keyframes sobe {
+    from {
+      opacity: 0;
+      translate: 0 22%;
+    }
+  }
+
+  /* Começa e termina no 0°, onde a subida deixou a figura: sem tranco. */
+  @keyframes ginga {
+    25% {
+      rotate: var(--balanco);
+    }
+    75% {
+      rotate: calc(var(--balanco) * -1);
+    }
+  }
+
+  @keyframes aparece {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes flutua {
+    to {
+      translate: 0 -0.6rem;
+    }
+  }
+</style>

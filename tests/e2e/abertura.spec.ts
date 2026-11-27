@@ -4,13 +4,39 @@ import { expect, test, type Page } from "@playwright/test";
 const animada = async (page: Page) => (await page.locator("html").getAttribute("data-fantasia")) === "bloco";
 
 test.describe("abertura com movimento", () => {
-  test("todas as animações da página terminam em até 3 s", async ({ page }) => {
+  test("a entrada termina em até 3 s; depois, só a ginga do cortejo", async ({ page }) => {
     await page.goto("/");
-    const fins = await page.evaluate(() =>
-      document.getAnimations().map((a) => Number(a.effect?.getComputedTiming().endTime ?? 0)),
+    const animacoes = await page.evaluate(() =>
+      document.getAnimations().map((a) => ({
+        nome: (a as CSSAnimation).animationName ?? "",
+        fim: Number(a.effect?.getComputedTiming().endTime ?? 0),
+      })),
     );
-    if (await animada(page)) expect(fins.length).toBeGreaterThan(0);
-    for (const fim of fins) expect(fim).toBeLessThanOrEqual(3000);
+    if (await animada(page)) expect(animacoes.length).toBeGreaterThan(0);
+    for (const { nome, fim } of animacoes) {
+      // A ginga e a flutuação do cortejo são as únicas sem fim (decoração,
+      // no compositor). Todo o resto, a entrada, acaba em até 3 s.
+      if (fim === Infinity) expect(["ginga", "flutua"]).toContain(nome);
+      else expect(fim).toBeLessThanOrEqual(3000);
+    }
+  });
+
+  test("o cortejo para de gingar quando a abertura sai da tela", async ({ page }) => {
+    await page.goto("/");
+    test.skip(!(await animada(page)), "só a Bloco tem cortejo");
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    // Página curta (demonstração no desktop): a abertura não sai inteira da
+    // tela, então o cortejo segue à vista e deve continuar gingando.
+    const fundo = await page.locator("[data-abertura]").evaluate((el) => el.getBoundingClientRect().bottom);
+    test.skip(fundo > 0, "a página é curta demais para a abertura sair da tela");
+    await expect(page.locator("[data-abertura]")).toHaveAttribute("data-fora", "");
+    const estados = await page.evaluate(() =>
+      document
+        .getAnimations()
+        .filter((a) => ["ginga", "flutua"].includes((a as CSSAnimation).animationName))
+        .map((a) => a.playState),
+    );
+    for (const estado of estados) expect(estado).toBe("paused");
   });
 
   test("um scroll durante a animação mostra o primeiro card", async ({ page }) => {

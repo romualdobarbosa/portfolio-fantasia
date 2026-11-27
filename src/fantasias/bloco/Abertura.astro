@@ -4,6 +4,7 @@
 // reduzido, o estandarte já aparece parado e completo, sem confete.
 import type { Site } from "../tipos";
 import Estandarte from "./estandarte.svg";
+import Cortejo from "./Cortejo.astro";
 
 interface Props {
   site: Site;
@@ -12,6 +13,7 @@ const { site } = Astro.props;
 ---
 
 <header class="abertura" data-abertura>
+  <Cortejo />
   <div class="estandarte" data-estandarte>
     <Estandarte class="arte" />
     <h1 class="nome">
@@ -56,6 +58,14 @@ const { site } = Astro.props;
 
   const caixa = document.querySelector<HTMLElement>("[data-confete]");
   if (caixa && !matchMedia("(prefers-reduced-motion: reduce)").matches) soltarConfete(caixa);
+
+  // O cortejo ginga sem parar; fora da tela, pausa (o CSS lê data-fora).
+  const abertura = document.querySelector<HTMLElement>("[data-abertura]");
+  if (abertura) {
+    new IntersectionObserver(([entrada]) => {
+      abertura.toggleAttribute("data-fora", !entrada.isIntersecting);
+    }).observe(abertura);
+  }
 </script>
 
 <style>
@@ -63,6 +73,9 @@ const { site } = Astro.props;
     /* Cobre a tela inteira ao entrar; o grid só vem com o scroll. O espaço do
        menu flutuante fica reservado embaixo para ele não cobrir a franja. */
     --altura: calc(100svh - var(--reserva-menu));
+    /* Largura do estandarte (a mesma conta do .estandarte), para o cortejo
+       se ancorar nas bordas dele. */
+    --larg: min(100vw - 2 * var(--espaco-m), (var(--altura) - 2 * var(--espaco-m)) * 600 / 780);
     position: relative;
     overflow: hidden;
     display: grid;
@@ -75,6 +88,7 @@ const { site } = Astro.props;
 
   .estandarte {
     position: relative;
+    z-index: 1;
     container-type: inline-size;
     width: min(100%, calc((var(--altura) - 2 * var(--espaco-m)) * 600 / 780));
     aspect-ratio: 600 / 780;
@@ -123,6 +137,7 @@ const { site } = Astro.props;
 
   .confete {
     position: absolute;
+    z-index: 2;
     inset: 0;
     pointer-events: none;
   }

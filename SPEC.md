@@ -305,7 +305,7 @@ Roteiro único, nesta ordem, depois que o designer recebe o presente:
 ## Critérios de sucesso
 
 Site:
-1. Home: o estandarte do Bloco do Fusca entra animado com o nome do designer e confete, e a animação termina em até 3 s. A abertura ocupa no máximo a altura da tela, e um scroll mostra o grid.
+1. Home: o estandarte do Bloco do Fusca entra animado com o nome do designer e confete, e a animação de entrada termina em até 3 s. Depois dela, só a ginga decorativa do cortejo continua, em transform, pausada quando a abertura sai da tela e ausente com movimento reduzido. A abertura ocupa no máximo a altura da tela, e um scroll mostra o grid.
 2. Menu flutuante fixo em todas as páginas, com Projetos, Sobre e o e-mail clicável, sem menu hambúrguer no celular.
 3. Grid com os projetos na ordem do campo `ordem`, cada card com marca e produto. Uma coluna abaixo de 640 px, duas ou três acima.
 4. Página de projeto com marca, produto, desafio, solução, imagens grandes, crédito quando houver, e link para o próximo projeto (o último leva ao primeiro) e para o grid. Cada imagem ocupa a largura da tela até o limite do próprio tamanho original e nunca é ampliada: imagens de 1920 px ocupam a largura toda no desktop; imagens menores ficam centralizadas na largura delas.
