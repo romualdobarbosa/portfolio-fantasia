@@ -61,8 +61,8 @@ Detalhes, critérios e verificação de cada tarefa em `tasks/todo.md`.
 - [ ] Tarefa 13: Workflow de deploy no repositório privado
 
 ### Checkpoint: Site provisório no ar
-- [ ] Site no `*.pages.dev` com `noindex`, publicado pelo CI privado
-- [ ] Lighthouse dentro dos orçamentos com conteúdo real
+- [x] Site no `*.pages.dev` com `noindex`, publicado pelo CI privado
+- [x] Lighthouse dentro dos orçamentos com conteúdo real
 - [ ] Teste manual no celular real, abrindo pelo WhatsApp, em 4G
 
 ### Fase 6: Case
