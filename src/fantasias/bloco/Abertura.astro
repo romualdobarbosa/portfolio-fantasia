@@ -23,6 +23,7 @@ const { site } = Astro.props;
   </div>
   <div class="confete" data-confete aria-hidden="true"></div>
 </header>
+<div class="franja" aria-hidden="true"></div>
 
 <script>
   const DURACAO_MAXIMA = 2800; // ms, dentro do limite de 3 s
@@ -135,6 +136,19 @@ const { site } = Astro.props;
     font-size: 9.5cqi;
   }
 
+  /* Franja de urucum pendurada na borda de baixo, como a do estandarte: tira
+     o corte reto entre a abertura e o grid. Não ocupa espaço no fluxo. */
+  .franja {
+    --altura-franja: clamp(0.9rem, 2vw, 1.5rem);
+    position: relative;
+    z-index: 1;
+    height: var(--altura-franja);
+    margin-bottom: calc(-1 * var(--altura-franja));
+    background: repeating-linear-gradient(90deg, var(--cor-destaque) 0 0.2rem, transparent 0.2rem 0.45rem);
+    transform-origin: 50% 0;
+    pointer-events: none;
+  }
+
   .confete {
     position: absolute;
     z-index: 2;
@@ -169,6 +183,33 @@ const { site } = Astro.props;
 
     .nome {
       animation: aparece 500ms ease-out 500ms both;
+    }
+  }
+
+  /* A franja balança com o scroll, como pano ao vento quando o bloco passa.
+     Presa à rolagem (sem relógio), só onde o navegador sabe fazer isso. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .franja {
+        animation: franja-vento linear both;
+        animation-timeline: view();
+        animation-range: entry 0% exit 100%;
+      }
+    }
+  }
+
+  @keyframes franja-vento {
+    0% {
+      transform: skewX(0deg);
+    }
+    30% {
+      transform: skewX(14deg);
+    }
+    60% {
+      transform: skewX(-8deg);
+    }
+    100% {
+      transform: skewX(0deg);
     }
   }
 

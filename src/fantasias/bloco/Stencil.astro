@@ -1,0 +1,44 @@
+---
+// Uma ilustração em stencil. A altura vem de --h, posição e animação de quem
+// usa (pela classe). As camadas mexem só em cor; transform e opacidade ficam
+// no elemento de fora, para a animação rodar no compositor.
+// O endereço da máscara vai entre aspas: arquivo pequeno vira data: URI
+// embutido pelo Vite, e sem aspas ele quebra o url().
+import { ilustracao } from "./ilustracoes";
+
+interface Props {
+  nome: string;
+  class?: string;
+}
+const { nome, class: classe } = Astro.props;
+const { proporcao, claro, escuro } = ilustracao(nome);
+---
+
+<div
+  class:list={["stencil", classe]}
+  style={`--proporcao: ${proporcao}; --mascara-claro: url(${JSON.stringify(claro)}); --mascara-escuro: url(${JSON.stringify(escuro)})`}
+  aria-hidden="true"
+>
+  <span class="claro"></span>
+  <span class="escuro"></span>
+</div>
+
+<style>
+  .stencil {
+    position: relative;
+    height: var(--h);
+    aspect-ratio: var(--proporcao);
+  }
+
+  span {
+    position: absolute;
+    inset: 0;
+    mask: var(--mascara-claro) center / contain no-repeat;
+    background: var(--cor-stencil-claro);
+  }
+
+  .escuro {
+    mask-image: var(--mascara-escuro);
+    background: var(--cor-stencil-escuro);
+  }
+</style>

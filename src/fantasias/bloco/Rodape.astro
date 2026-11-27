@@ -1,5 +1,10 @@
 ---
+// Rodapé da Bloco: o cortejo chega ao casario. Um palco de urucum com a
+// borda de cima recortada em gomos fecha o papel do grid; o casario de Olinda
+// e o nome sobem com o scroll. Os links ficam na base azul-tinta, porque texto
+// pequeno sobre urucum não passa de 4,5:1.
 import type { Site } from "../tipos";
+import Stencil from "./Stencil.astro";
 
 interface Props {
   site: Site;
@@ -8,7 +13,11 @@ const { site } = Astro.props;
 ---
 
 <footer class="rodape" data-rodape>
-  <p class="nome">{site.nome}</p>
+  <div class="palco">
+    <Stencil nome="casario-de-olinda" class="casario" />
+    <Stencil nome="notas" class="notas" />
+    <p class="nome">{site.nome}</p>
+  </div>
   <ul class="redes">
     <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
     {
@@ -23,24 +32,54 @@ const { site } = Astro.props;
 
 <style>
   .rodape {
-    display: grid;
-    gap: var(--espaco-m);
-    justify-items: center;
-    margin-top: var(--espaco-g);
-    padding: var(--espaco-g) var(--espaco-m);
-    /* O menu flutua por cima do fim da página; o rodapé abre espaço pra ele. */
-    padding-bottom: calc(var(--espaco-m) + var(--reserva-menu) + env(safe-area-inset-bottom, 0px));
-    background: var(--cor-rodape-fundo);
-    color: var(--cor-rodape-texto);
-    text-align: center;
+    --gomo: clamp(1.5rem, 3vw, 2.25rem);
+    margin-top: calc(var(--espaco-g) + var(--gomo) / 2);
   }
 
+  .palco {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    align-items: end;
+    column-gap: clamp(var(--espaco-m), 4vw, 4rem);
+    min-height: clamp(12rem, 28vw, 22rem);
+    padding: var(--espaco-g) var(--espaco-m) 0;
+    background: var(--cor-destaque);
+    /* Gomos na borda de cima: semicírculos que sobem do urucum pro papel.
+       A máscara tira o meio-gomo de cima e deixa o resto inteiro. */
+    margin-top: calc(var(--gomo) / -2);
+    padding-top: calc(var(--espaco-g) + var(--gomo) / 2);
+    mask:
+      radial-gradient(circle at 50% 100%, #000 calc(var(--gomo) / 2), #0000 calc(var(--gomo) / 2 + 0.5px)) 0 0 /
+        var(--gomo) calc(var(--gomo) / 2) repeat-x,
+      linear-gradient(#000 0 0) 0 calc(var(--gomo) / 2 - 1px) / 100% 100% no-repeat;
+  }
+
+  .palco :global(.casario) {
+    --h: clamp(11rem, 26vw, 21rem);
+    margin-bottom: -1px;
+  }
+
+  .palco :global(.notas) {
+    --h: clamp(3rem, 6vw, 5rem);
+    position: absolute;
+    top: calc(var(--espaco-g) + var(--gomo) / 2);
+    right: calc(50% - clamp(4rem, 10vw, 9rem));
+  }
+
+  /* Papel sobre urucum dá 3,9:1: passa só como texto grande (a partir de
+     24 px), que é o caso do nome em Shrikhand. */
   .nome {
+    align-self: center;
     margin: 0;
     font-family: var(--fonte-titulo);
-    font-size: 1.5rem;
+    font-size: clamp(2rem, 6vw, 4.5rem);
     font-weight: var(--peso-titulo);
-    color: var(--cor-acento);
+    line-height: 1.05;
+    color: var(--cor-sobre-destaque);
+    text-wrap: balance;
   }
 
   .redes {
@@ -49,7 +88,11 @@ const { site } = Astro.props;
     justify-content: center;
     gap: var(--espaco-m);
     margin: 0;
-    padding: 0;
+    padding: var(--espaco-g) var(--espaco-m);
+    /* O menu flutua por cima do fim da página; o rodapé abre espaço pra ele. */
+    padding-bottom: calc(var(--espaco-m) + var(--reserva-menu) + env(safe-area-inset-bottom, 0px));
+    background: var(--cor-rodape-fundo);
+    color: var(--cor-rodape-texto);
     list-style: none;
   }
 
@@ -60,5 +103,81 @@ const { site } = Astro.props;
   a:focus-visible {
     outline: var(--foco-largura) solid var(--cor-foco-escuro);
     outline-offset: var(--foco-afastamento);
+  }
+
+  /* Estreito: o casario fica atrás, à esquerda, e o nome por cima, à direita. */
+  @media (max-width: 40rem) {
+    .palco {
+      grid-template-columns: 1fr;
+    }
+
+    .palco :global(.casario) {
+      position: absolute;
+      bottom: 0;
+      left: calc(var(--espaco-m) * -1);
+      opacity: 0.9;
+    }
+
+    .palco :global(.notas) {
+      right: auto;
+      left: 42%;
+    }
+
+    .nome {
+      position: relative;
+      justify-self: end;
+      text-align: right;
+      max-width: 60%;
+    }
+  }
+
+  /* Presa à rolagem: o casario sobe enquanto o palco entra na tela e o nome
+     vem logo atrás, com menos caminho. As notas só aparecem. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .palco :global(.casario),
+      .nome,
+      .palco :global(.notas) {
+        animation: linear both;
+        animation-timeline: view();
+      }
+
+      .palco :global(.casario) {
+        animation-name: rodape-sobe;
+        animation-range: entry 0% entry 90%;
+        --distancia: 35%;
+      }
+
+      .nome {
+        animation-name: rodape-sobe;
+        animation-range: entry 25% entry 100%;
+        --distancia: 1.5rem;
+      }
+
+      .palco :global(.notas) {
+        animation-name: rodape-aparece;
+        animation-range: entry 50% entry 100%;
+      }
+    }
+  }
+
+  @keyframes rodape-sobe {
+    from {
+      opacity: 0;
+      translate: 0 var(--distancia);
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes rodape-aparece {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
 </style>

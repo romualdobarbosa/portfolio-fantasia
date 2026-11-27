@@ -6,11 +6,15 @@ const animada = async (page: Page) => (await page.locator("html").getAttribute("
 test.describe("abertura com movimento", () => {
   test("a entrada termina em até 3 s; depois, só a ginga do cortejo", async ({ page }) => {
     await page.goto("/");
+    // As presas ao scroll (franja, rodapé) não correm no relógio: ficam de fora.
     const animacoes = await page.evaluate(() =>
-      document.getAnimations().map((a) => ({
+      document
+        .getAnimations()
+        .filter((a) => a.timeline instanceof DocumentTimeline)
+        .map((a) => ({
         nome: (a as CSSAnimation).animationName ?? "",
-        fim: Number(a.effect?.getComputedTiming().endTime ?? 0),
-      })),
+          fim: Number(a.effect?.getComputedTiming().endTime ?? 0),
+        })),
     );
     if (await animada(page)) expect(animacoes.length).toBeGreaterThan(0);
     for (const { nome, fim } of animacoes) {
