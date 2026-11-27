@@ -338,12 +338,12 @@ As artes já estão prontas em `conteudo/artes/` (privado, só área de passagem
 **Descrição:** Escrever em `docs/decisoes/` os registros de Astro, Cloudflare Pages, conteúdo em repositório privado, deploy pelo repositório privado, fantasia trocável e animação sem biblioteca, seguindo o formato do 0001. Escrever `docs/ideia.md` e `docs/pesquisa-portfolios.md` como versões anonimizadas dos originais privados.
 
 **Critérios de aceite:**
-- [ ] Pelo menos quatro registros além do 0001
-- [ ] Os docs anonimizados falam de "um amigo designer" e não citam nada da lista privada
-- [ ] Termos iguais aos do `GLOSSARY.md`
+- [x] Pelo menos quatro registros além do 0001
+- [x] Os docs anonimizados falam de "um amigo designer" e não citam nada da lista privada
+- [x] Termos iguais aos do `GLOSSARY.md`
 
 **Verificação:**
-- [ ] `npm run privacidade` passa com a lista privada
+- [x] `npm run privacidade` passa com a lista privada
 - [ ] Leitura humana dos docs
 
 **Dependências:** nenhuma técnica; melhor depois da fase 5, quando as decisões já foram testadas
