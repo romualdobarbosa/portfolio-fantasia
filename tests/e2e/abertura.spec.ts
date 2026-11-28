@@ -136,6 +136,63 @@ test.describe("abertura com movimento", () => {
   });
 });
 
+test.describe("abertura com sessionStorage bloqueado", () => {
+  // Navegação privada e alguns bloqueadores fazem sessionStorage lançar erro.
+  test("a abertura anima normalmente e a página não quebra", async ({ page }) => {
+    const erros: string[] = [];
+    page.on("pageerror", (e) => erros.push(e.message));
+    await page.addInitScript(() => {
+      Object.defineProperty(window, "sessionStorage", {
+        get() {
+          throw new DOMException("bloqueado", "SecurityError");
+        },
+      });
+    });
+    await page.goto("/");
+    test.skip(!(await animada(page)), "só a Bloco tem abertura animada");
+    expect(await page.evaluate(() => "aberturaVista" in document.documentElement.dataset)).toBe(false);
+    await expect(page.locator("[data-confete] span").first()).toBeAttached();
+    await expect(page.locator("[data-abertura] h1")).toHaveCSS("opacity", "1");
+    expect(erros).toEqual([]);
+  });
+});
+
+test.describe("abertura no celular deitado", () => {
+  // Em paisagem a tela é baixa e o cortejo aparece dos lados: o nome ainda
+  // tem que caber no papel e a abertura, na tela.
+  test.use({ viewport: { width: 844, height: 390 } });
+
+  test("o nome cabe no papel e a abertura cabe na tela", async ({ page }, info) => {
+    test.skip(info.project.name !== "celular", "paisagem é coisa de celular");
+    await page.goto("/");
+    test.skip(!(await animada(page)), "só a Bloco tem o estandarte");
+    await page.evaluate(() => document.fonts.ready);
+    const altura = await page.locator("[data-abertura]").evaluate((el) => el.getBoundingClientRect().height);
+    expect(altura).toBeLessThanOrEqual(390);
+    const sobra = await page
+      .locator("[data-abertura] h1")
+      .evaluate((h1) => [h1.scrollHeight - h1.clientHeight, h1.scrollWidth - h1.clientWidth]);
+    expect(sobra).toEqual([0, 0]);
+    expect(await page.locator("[data-abertura] .f-figura").count()).toBeGreaterThan(0);
+  });
+});
+
+test.describe("ginga do cortejo", () => {
+  test("parte de um extremo e volta a ele, com o mesmo ângulo dos dois lados", async ({ page }) => {
+    await page.goto("/");
+    test.skip(!(await animada(page)), "só a Bloco tem cortejo");
+    const quadros = await page.evaluate(() => {
+      const ginga = document.getAnimations().find((a) => (a as CSSAnimation).animationName === "ginga")!;
+      return (ginga.effect as KeyframeEffect).getKeyframes().map((k) => String(k.rotate));
+    });
+    expect(quadros[0]).toBe(quadros.at(-1));
+    // Começa no extremo negativo, parado, e o outro extremo é o espelho dele.
+    const graus = quadros.map((q) => parseFloat(q));
+    expect(graus[0]).toBeLessThan(0);
+    expect(Math.max(...graus)).toBeCloseTo(-graus[0]);
+  });
+});
+
 test.describe("abertura com movimento reduzido", () => {
   test.use({ reducedMotion: "reduce" });
 

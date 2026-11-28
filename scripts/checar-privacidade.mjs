@@ -25,7 +25,7 @@
 //                mensagem de commit (usado pelo hook de commit-msg)
 
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g;
@@ -140,6 +140,9 @@ if (modo === "arvore") {
   for (const caminho of new Set(arquivos)) {
     const completo = join(raiz, caminho);
     if (!existsSync(completo)) continue; // apagado na cópia de trabalho
+    // Repositório aninhado (uma worktree, por exemplo) aparece como pasta e
+    // não entra no commit deste.
+    if (!statSync(completo).isFile()) continue;
     checarArquivo(caminho, readFileSync(completo));
   }
 } else if (modo === "stage") {

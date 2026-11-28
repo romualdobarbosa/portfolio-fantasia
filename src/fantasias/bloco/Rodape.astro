@@ -126,24 +126,32 @@ const { site } = Astro.props;
   }
 
   /* Estreito: só a ponte, atravessando a tela de ponta a ponta, e o nome
-     em cima dela. */
+     em cima dela. A ponte entra no fluxo, numa linha abaixo do nome: com
+     nome curto fica no chão como antes; nome longo empurra o palco pra
+     baixo em vez de cair em cima dela. */
   @media (max-width: 56rem) {
     .palco {
-      align-items: start;
+      grid-template-columns: 1fr;
+      align-content: space-between;
       min-height: calc(100vw / 4.25 + var(--gomo) / 2 + 5.5rem);
+      padding-bottom: 0;
     }
 
     .palco :global(.casario) {
       display: none;
     }
 
-    .palco {
-      grid-template-columns: 1fr auto 1fr;
+    .nome {
+      grid-column: 1;
     }
 
     .palco :global(.ponte) {
-      grid-column: auto;
-      width: 100%;
+      position: relative;
+      bottom: auto;
+      grid-column: 1;
+      align-self: end;
+      width: calc(100% + 2 * var(--espaco-m));
+      margin: var(--espaco-m) calc(var(--espaco-m) * -1) -1px;
     }
   }
 

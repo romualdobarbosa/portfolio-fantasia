@@ -273,3 +273,13 @@ test("hooks de commit-msg e pre-push bloqueiam mensagem com achado", () => {
     }
   });
 });
+
+test("repositório aninhado (worktree) não quebra a varredura", () => {
+  comRepo({}, (dir) => {
+    mkdirSync(join(dir, "aninhado"));
+    git(join(dir, "aninhado"), "init", "-q");
+    writeFileSync(join(dir, "aninhado/a.md"), "x\n");
+    const { codigo, saida } = varrer(dir);
+    assert.equal(codigo, 0, saida);
+  });
+});
