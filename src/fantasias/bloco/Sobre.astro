@@ -30,6 +30,7 @@ const boneco = artes.boneco!;
     {site.sobre.map((frase) => <p data-frase>{frase}</p>)}
 
     <div class="retrato">
+      <Stencil nome="la-femme-bateau" class="femme" />
       <Picture
         class="foto"
         src={site.foto}
@@ -95,10 +96,13 @@ const boneco = artes.boneco!;
     font-size: 1.25rem;
   }
 
-  /* A foto com um disco encostado, como capa de LP na estante. */
+  /* A foto no meio, com a La Femme Bateau (Fortaleza) atrás à esquerda e um
+     disco atrás à direita, como capas de LP na estante. */
   .retrato {
+    --lado: clamp(7rem, 15vw, 13rem);
     display: flex;
     align-items: flex-end;
+    justify-content: center;
     margin-block: var(--espaco-g);
   }
 
@@ -106,7 +110,7 @@ const boneco = artes.boneco!;
     position: relative;
     z-index: 1;
     flex: none;
-    max-width: 70%;
+    max-width: 55%;
   }
 
   .texto :global(.foto) {
@@ -117,8 +121,17 @@ const boneco = artes.boneco!;
     border-radius: var(--raio);
   }
 
+  .retrato :global(.femme) {
+    --h: var(--lado);
+    flex: none;
+    margin-right: calc(var(--h) * -0.12);
+    margin-bottom: 0.25rem;
+    rotate: -4deg;
+    transform-origin: 100% 100%;
+  }
+
   .retrato :global(.vinil) {
-    --h: clamp(8rem, 15vw, 13rem);
+    --h: var(--lado);
     flex: none;
     /* A capa fica atrás da foto; só o disco e a beira da capa aparecem. */
     margin-left: calc(var(--h) * -0.4);
@@ -127,10 +140,23 @@ const boneco = artes.boneco!;
     transform-origin: 0 100%;
   }
 
-  /* Entra uma vez: o disco desliza de trás da foto e assenta inclinado. */
+  /* Entram uma vez: cada peça desliza de trás da foto pro seu lado e
+     assenta inclinada, o disco primeiro. */
   @media (prefers-reduced-motion: no-preference) {
     .retrato :global(.vinil) {
       animation: vinil-sai 700ms cubic-bezier(0.16, 1, 0.3, 1) 400ms both;
+    }
+
+    .retrato :global(.femme) {
+      animation: femme-sai 700ms cubic-bezier(0.16, 1, 0.3, 1) 480ms both;
+    }
+  }
+
+  @keyframes femme-sai {
+    from {
+      opacity: 0;
+      translate: 40% 0;
+      rotate: 0deg;
     }
   }
 

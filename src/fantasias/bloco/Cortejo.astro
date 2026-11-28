@@ -5,6 +5,7 @@ import Stencil from "./Stencil.astro";
 
 // Ordem = ordem de pintura (o de trás primeiro). Posição e tempo no CSS.
 const nomes = [
+  "confete",
   "trompetista",
   "surdista",
   "boneco-de-olinda",
@@ -14,10 +15,13 @@ const nomes = [
   "tubista",
   "trombonista",
   "notas",
-  "serpentina",
+  "pandeiro",
   "caixa",
   "agogo",
   "sombrinha-de-frevo",
+  "serpentina-2a",
+  "serpentina-2b",
+  "serpentina-2c",
 ];
 
 ---
@@ -33,6 +37,12 @@ const nomes = [
     position: absolute;
     inset: 0;
     pointer-events: none;
+  }
+
+  /* O confete é fundo: as duas camadas no azul claro, para não disputar
+     com o estandarte. */
+  :global(.f-confete .escuro) {
+    background: var(--cor-stencil-claro);
   }
 
   /* .cortejo na frente só aqui, para ganhar do position: relative do
@@ -84,8 +94,8 @@ const nomes = [
       bottom: auto;
       right: calc(50% + var(--larg) / 2 + 5vw);
     }
-    :global(.f-serpentina) {
-      --h: 19svh;
+    :global(.f-pandeiro) {
+      --h: 15svh;
       top: 6svh;
       bottom: auto;
       left: calc(50% + var(--larg) / 2 + 4vw);
@@ -120,31 +130,57 @@ const nomes = [
       bottom: auto;
       right: calc(50% + var(--larg) / 2 + 17vw);
     }
+    /* Halo de confete atrás do estandarte, centrado na corda. */
+    :global(.f-confete) {
+      --h: calc(var(--larg) * 0.55);
+      top: -3svh;
+      bottom: auto;
+      left: calc(50% - var(--larg) * 0.55 * 876 / 645 / 2);
+    }
+    /* Fitas penduradas na borda de cima, nos vãos entre os objetos. */
+    :global(.f-serpentina-2a) {
+      --h: 20svh;
+      top: 0;
+      bottom: auto;
+      right: calc(50% + var(--larg) / 2 + 0.5vw);
+    }
+    :global(.f-serpentina-2c) {
+      --h: 14svh;
+      top: 0;
+      bottom: auto;
+      left: min(50% + var(--larg) / 2 + 21vw, 100% - 8svh);
+    }
   }
 
   /* Retrato: sem laterais. Objetos na faixa de cima, dois músicos na de
      baixo, meio escondidos atrás do estandarte. */
   @media (orientation: portrait) {
     :global(.f-notas),
-    :global(.f-serpentina),
+    :global(.f-pandeiro),
     :global(.f-pandeirista),
-    :global(.f-trombonista) {
+    :global(.f-trombonista),
+    :global(.f-serpentina-2b) {
       display: block;
+    }
+    :global(.f-serpentina-2b) {
+      --h: 10svh;
+      top: 0;
+      left: 35%;
     }
     :global(.f-notas) {
       --h: 12svh;
       top: 3svh;
       left: 5%;
     }
-    :global(.f-serpentina) {
-      --h: 13svh;
+    :global(.f-pandeiro) {
+      --h: 10svh;
       top: 2svh;
       right: 5%;
     }
     :global(.f-pandeirista) {
       --h: 27svh;
       bottom: var(--reserva-menu);
-      left: -6%;
+      left: 1%;
     }
     :global(.f-trombonista) {
       --h: 25svh;
@@ -175,7 +211,7 @@ const nomes = [
     --atraso: 610ms;
   }
   :global(.f-notas),
-  :global(.f-serpentina) {
+  :global(.f-pandeiro) {
     --atraso: 950ms;
   }
   :global(.f-caixa) {
@@ -186,6 +222,18 @@ const nomes = [
   }
   :global(.f-sombrinha-de-frevo) {
     --atraso: 1080ms;
+  }
+  :global(.f-confete) {
+    --atraso: 800ms;
+  }
+  :global(.f-serpentina-2a) {
+    --atraso: 900ms;
+  }
+  :global(.f-serpentina-2b) {
+    --atraso: 960ms;
+  }
+  :global(.f-serpentina-2c) {
+    --atraso: 1010ms;
   }
 
   :global(.f-pandeirista) {
@@ -234,8 +282,24 @@ const nomes = [
     --ginga: 1600ms;
     --giro: 9deg;
   }
-  :global(.f-serpentina) {
-    --ginga: 2700ms;
+  :global(.f-pandeiro) {
+    --ginga: 1400ms;
+    --giro: -7deg;
+  }
+  :global(.f-confete) {
+    --ginga: 3200ms;
+  }
+  :global(.f-serpentina-2a) {
+    --ginga: 1900ms;
+    --balanco: 4deg;
+  }
+  :global(.f-serpentina-2b) {
+    --ginga: 2200ms;
+    --balanco: 5deg;
+  }
+  :global(.f-serpentina-2c) {
+    --ginga: 1700ms;
+    --balanco: 6deg;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -246,7 +310,7 @@ const nomes = [
     }
 
     :global(.f-notas),
-    :global(.f-serpentina),
+    :global(.f-pandeiro),
     :global(.f-caixa),
     :global(.f-agogo),
     :global(.f-sombrinha-de-frevo) {
@@ -254,6 +318,22 @@ const nomes = [
       animation:
         aparece 500ms ease-out var(--atraso) both,
         flutua var(--ginga) ease-in-out calc(var(--atraso) + 500ms) infinite alternate;
+    }
+
+    :global(.f-confete) {
+      animation:
+        aparece 700ms ease-out var(--atraso) both,
+        flutua var(--ginga) ease-in-out calc(var(--atraso) + 700ms) infinite alternate;
+    }
+
+    /* Fitas penduradas: descem do teto e balançam presas pela ponta. */
+    :global(.f-serpentina-2a),
+    :global(.f-serpentina-2b),
+    :global(.f-serpentina-2c) {
+      transform-origin: 50% 0;
+      animation:
+        desce 600ms cubic-bezier(0.16, 1, 0.3, 1) var(--atraso) both,
+        ginga calc(var(--ginga) * 2) ease-in-out calc(var(--atraso) + 600ms) infinite;
     }
 
     /* Fora da tela, para: nada gira à toa enquanto se vê o grid. */
@@ -276,6 +356,13 @@ const nomes = [
     }
     75% {
       rotate: calc(var(--balanco) * -1);
+    }
+  }
+
+  @keyframes desce {
+    from {
+      opacity: 0;
+      translate: 0 -60%;
     }
   }
 

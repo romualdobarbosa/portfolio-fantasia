@@ -1,7 +1,9 @@
 ---
-// Rodapé da Bloco: o cortejo chega ao casario. Um palco de urucum com a
-// borda de cima recortada em gomos fecha o papel do grid; o casario de Olinda
-// e o nome sobem com o scroll. Os links ficam na base azul-tinta, porque texto
+// Rodapé da Bloco: o nome no meio, como ponte entre Olinda (o casario, na
+// borda esquerda) e Fortaleza (a Ponte dos Ingleses, na borda direita). No
+// celular fica só a ponte, de ponta a ponta, com o nome em cima. Um palco de
+// urucum com a borda de cima recortada em gomos fecha o papel do grid; as
+// peças sobem com o scroll. Os links ficam na base azul-tinta, porque texto
 // pequeno sobre urucum não passa de 4,5:1.
 import type { Site } from "../tipos";
 import Stencil from "./Stencil.astro";
@@ -15,8 +17,8 @@ const { site } = Astro.props;
 <footer class="rodape" data-rodape>
   <div class="palco">
     <Stencil nome="casario-de-olinda" class="casario" />
-    <Stencil nome="notas" class="notas" />
     <p class="nome">{site.nome}</p>
+    <Stencil nome="ponte-dos-ingleses" class="ponte" />
   </div>
   <ul class="redes">
     <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
@@ -37,48 +39,57 @@ const { site } = Astro.props;
   }
 
   .palco {
+    /* Altura do casario. A ponte (4,25:1, baixa e vazada) fica com umas 2,6
+       vezes a largura dele, para os dois lados pesarem parecido. */
+    --casario: clamp(10rem, 16.5vw, 19rem);
     position: relative;
     overflow: hidden;
     display: grid;
-    grid-template-columns: auto auto;
-    justify-content: center;
-    align-items: end;
-    column-gap: clamp(var(--espaco-m), 4vw, 4rem);
-    min-height: clamp(12rem, 28vw, 22rem);
-    padding: var(--espaco-g) var(--espaco-m) 0;
+    place-items: center;
+    min-height: calc(var(--casario) + var(--gomo) / 2 + var(--espaco-m));
+    padding: var(--espaco-m);
     background: var(--cor-destaque);
     /* Gomos na borda de cima: semicírculos que sobem do urucum pro papel.
        A máscara tira o meio-gomo de cima e deixa o resto inteiro. */
     margin-top: calc(var(--gomo) / -2);
-    padding-top: calc(var(--espaco-g) + var(--gomo) / 2);
+    padding-top: calc(var(--espaco-m) + var(--gomo) / 2);
     mask:
       radial-gradient(circle at 50% 100%, #000 calc(var(--gomo) / 2), #0000 calc(var(--gomo) / 2 + 0.5px)) 0 0 /
         var(--gomo) calc(var(--gomo) / 2) repeat-x,
       linear-gradient(#000 0 0) 0 calc(var(--gomo) / 2 - 1px) / 100% 100% no-repeat;
   }
 
-  .palco :global(.casario) {
-    --h: clamp(11rem, 26vw, 21rem);
-    margin-bottom: -1px;
+  /* Cada peça encosta na sua borda e no chão; o urucum que sobra fica no
+     meio, em volta do nome. */
+  .palco :global(.casario),
+  .palco :global(.ponte) {
+    position: absolute;
+    bottom: -1px;
   }
 
-  .palco :global(.notas) {
-    --h: clamp(3rem, 6vw, 5rem);
-    position: absolute;
-    top: calc(var(--espaco-g) + var(--gomo) / 2);
-    right: calc(50% - clamp(4rem, 10vw, 9rem));
+  .palco :global(.casario) {
+    --h: var(--casario);
+    left: 0;
+  }
+
+  .palco :global(.ponte) {
+    /* Teto: metade do palco menos meio nome e um respiro. */
+    width: min(var(--casario) * 0.8 * 2.6, 50% - 16rem);
+    height: auto;
+    right: 0;
   }
 
   /* Papel sobre urucum dá 3,9:1: passa só como texto grande (a partir de
      24 px), que é o caso do nome em Shrikhand. */
   .nome {
-    align-self: center;
+    position: relative;
     margin: 0;
     font-family: var(--fonte-titulo);
-    font-size: clamp(2rem, 6vw, 4.5rem);
+    font-size: clamp(2rem, 4.5vw, 4rem);
     font-weight: var(--peso-titulo);
     line-height: 1.05;
     color: var(--cor-sobre-destaque);
+    text-align: center;
     text-wrap: balance;
   }
 
@@ -105,44 +116,36 @@ const { site } = Astro.props;
     outline-offset: var(--foco-afastamento);
   }
 
-  /* Estreito: o casario fica atrás, à esquerda, e o nome por cima, à direita. */
-  @media (max-width: 40rem) {
+  /* Estreito: só a ponte, atravessando a tela de ponta a ponta, e o nome
+     em cima dela. */
+  @media (max-width: 56rem) {
     .palco {
-      grid-template-columns: 1fr;
+      align-items: start;
+      min-height: calc(100vw / 4.25 + var(--gomo) / 2 + 5.5rem);
     }
 
     .palco :global(.casario) {
-      position: absolute;
-      bottom: 0;
-      left: calc(var(--espaco-m) * -1);
-      opacity: 0.9;
+      display: none;
     }
 
-    .palco :global(.notas) {
-      right: auto;
-      left: 42%;
-    }
-
-    .nome {
-      position: relative;
-      justify-self: end;
-      text-align: right;
-      max-width: 60%;
+    .palco :global(.ponte) {
+      width: 100%;
     }
   }
 
-  /* Presa à rolagem: o casario sobe enquanto o palco entra na tela e o nome
-     vem logo atrás, com menos caminho. As notas só aparecem. */
+  /* Presa à rolagem: casario e ponte sobem enquanto o palco entra na tela e
+     o nome vem logo atrás, com menos caminho. */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
       .palco :global(.casario),
-      .nome,
-      .palco :global(.notas) {
+      .palco :global(.ponte),
+      .nome {
         animation: linear both;
         animation-timeline: view();
       }
 
-      .palco :global(.casario) {
+      .palco :global(.casario),
+      .palco :global(.ponte) {
         animation-name: rodape-sobe;
         animation-range: entry 0% entry 90%;
         --distancia: 35%;
@@ -152,11 +155,6 @@ const { site } = Astro.props;
         animation-name: rodape-sobe;
         animation-range: entry 25% entry 100%;
         --distancia: 1.5rem;
-      }
-
-      .palco :global(.notas) {
-        animation-name: rodape-aparece;
-        animation-range: entry 50% entry 100%;
       }
     }
   }
@@ -169,15 +167,6 @@ const { site } = Astro.props;
     to {
       opacity: 1;
       translate: 0 0;
-    }
-  }
-
-  @keyframes rodape-aparece {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
     }
   }
 </style>
