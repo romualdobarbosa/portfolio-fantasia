@@ -3,10 +3,10 @@
 import Stencil from "./Stencil.astro";
 ---
 
-<Stencil nome="jangada" class="jangada" />
+<Stencil nome="jangada" class="perdido-jangada" />
 
 <style>
-  :global(.jangada) {
+  :global(.perdido-jangada) {
     --h: clamp(10rem, 30vw, 16rem);
     display: block;
     margin-top: var(--espaco-g);
@@ -15,7 +15,7 @@ import Stencil from "./Stencil.astro";
 
   /* Balança devagar e pouco, como barco parado. Sem fim, mas só aqui. */
   @media (prefers-reduced-motion: no-preference) {
-    :global(.jangada) {
+    :global(.perdido-jangada) {
       animation: mar 3600ms ease-in-out infinite;
     }
   }

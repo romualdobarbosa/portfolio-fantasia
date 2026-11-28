@@ -12,7 +12,7 @@ test.describe("abertura com movimento", () => {
         .getAnimations()
         .filter((a) => a.timeline instanceof DocumentTimeline)
         .map((a) => ({
-        nome: (a as CSSAnimation).animationName ?? "",
+          nome: (a as CSSAnimation).animationName ?? "",
           fim: Number(a.effect?.getComputedTiming().endTime ?? 0),
         })),
     );
@@ -79,4 +79,12 @@ test.describe("abertura com movimento reduzido", () => {
     expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
     await expect(page.locator("[data-confete] span")).toHaveCount(0);
   });
+
+  // Os enfeites do Sobre (capa e disco) e da 404 (jangada) também param.
+  for (const caminho of ["/sobre/", "/nao-existe"]) {
+    test(`nada se mexe em ${caminho}`, async ({ page }) => {
+      await page.goto(caminho);
+      expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+    });
+  }
 });

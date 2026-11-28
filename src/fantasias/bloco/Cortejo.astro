@@ -27,7 +27,7 @@ const nomes = [
 ---
 
 <div class="cortejo" aria-hidden="true">
-  {nomes.map((nome) => <Stencil nome={nome} class={`figura f-${nome}`} />)}
+  {nomes.map((nome) => <Stencil nome={nome} class={`f-figura f-${nome}`} />)}
 </div>
 
 <!-- Classes passadas ao Stencil não levam o escopo daqui, por isso o
@@ -47,11 +47,11 @@ const nomes = [
 
   /* .cortejo na frente só aqui, para ganhar do position: relative do
      Stencil; o resto fica sem peso extra e se sobrepõe pela ordem. */
-  .cortejo :global(.figura) {
+  .cortejo :global(.f-figura) {
     position: absolute;
   }
 
-  :global(.figura) {
+  :global(.f-figura) {
     display: none;
     transform-origin: 50% 100%;
   }
@@ -59,7 +59,7 @@ const nomes = [
   /* Paisagem: o cortejo ocupa as laterais. Cada figura se ancora na borda
      do estandarte (--larg, definido na abertura), então acompanha a tela. */
   @media (orientation: landscape) {
-    :global(.figura) {
+    :global(.f-figura) {
       display: block;
       bottom: 0;
     }
@@ -135,7 +135,7 @@ const nomes = [
       --h: calc(var(--larg) * 0.55);
       top: -3svh;
       bottom: auto;
-      left: calc(50% - var(--larg) * 0.55 * 876 / 645 / 2);
+      left: calc(50% - var(--h) * (var(--proporcao)) / 2);
     }
     /* Fitas penduradas na borda de cima, nos vãos entre os objetos. */
     :global(.f-serpentina-2a) {
@@ -303,7 +303,7 @@ const nomes = [
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    :global(.figura) {
+    :global(.f-figura) {
       animation:
         sobe 700ms cubic-bezier(0.16, 1, 0.3, 1) var(--atraso) both,
         ginga calc(var(--ginga) * 2) ease-in-out calc(var(--atraso) + 700ms) infinite;
@@ -337,7 +337,7 @@ const nomes = [
     }
 
     /* Fora da tela, para: nada gira à toa enquanto se vê o grid. */
-    :global([data-abertura][data-fora] .figura) {
+    :global([data-abertura][data-fora] .f-figura) {
       animation-play-state: paused;
     }
   }

@@ -45,6 +45,11 @@ const { site } = Astro.props;
     position: relative;
     overflow: hidden;
     display: grid;
+    /* Nome na coluna do meio; as de fora dizem quanto sobra pra ponte e
+       nunca ficam mais estreitas que o casario (4:5) mais um respiro, então
+       nome longo quebra a linha em vez de cobrir as peças. */
+    --lateral: calc(var(--casario) * 0.8 + 1rem);
+    grid-template-columns: minmax(var(--lateral), 1fr) auto minmax(var(--lateral), 1fr);
     place-items: center;
     min-height: calc(var(--casario) + var(--gomo) / 2 + var(--espaco-m));
     padding: var(--espaco-m);
@@ -73,8 +78,11 @@ const { site } = Astro.props;
   }
 
   .palco :global(.ponte) {
-    /* Teto: metade do palco menos meio nome e um respiro. */
-    width: min(var(--casario) * 0.8 * 2.6, 50% - 16rem);
+    /* Posicionada na coluna da direita (até a borda), então o teto é o que
+       o nome deixa livre, menos um respiro: nome longo encolhe a ponte em
+       vez de cair em cima dela. */
+    grid-column: 3 / auto;
+    width: min(var(--casario) * 0.8 * 2.6, 100% - 1rem);
     height: auto;
     right: 0;
   }
@@ -83,6 +91,7 @@ const { site } = Astro.props;
      24 px), que é o caso do nome em Shrikhand. */
   .nome {
     position: relative;
+    grid-column: 2;
     margin: 0;
     font-family: var(--fonte-titulo);
     font-size: clamp(2rem, 4.5vw, 4rem);
@@ -128,7 +137,12 @@ const { site } = Astro.props;
       display: none;
     }
 
+    .palco {
+      grid-template-columns: 1fr auto 1fr;
+    }
+
     .palco :global(.ponte) {
+      grid-column: auto;
       width: 100%;
     }
   }
