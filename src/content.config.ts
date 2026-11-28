@@ -120,7 +120,7 @@ const site = defineCollection({
     nome: z.string(),
     apelido: z.string(),
     email: z.email(),
-    redes: z.array(z.object({ rede: z.string(), url: z.url() })),
+    redes: z.array(z.object({ rede: z.string(), url: z.url({ protocol: /^https$/ }) })),
     sobre: z.array(frase).min(1).max(3),
     foto: image(),
     fotoAlt: z.string().min(5),

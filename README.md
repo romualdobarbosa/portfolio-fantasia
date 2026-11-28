@@ -20,7 +20,7 @@ Cada decisão que pesou tem um registro curto em `docs/decisoes/`, com o motivo 
 - [Fantasia trocável](docs/decisoes/0006-fantasia-trocavel.md)
 - [Animação sem biblioteca](docs/decisoes/0007-animacao-sem-biblioteca.md)
 
-Boa parte das decisões gira em torno da privacidade. Como o site era surpresa e o código ia virar público, nada do designer podia aparecer aqui, nem no histórico. Por isso são dois repositórios, o deploy sai do privado (logs de Actions de repositório público são públicos) e um hook de pre-commit varre cada commit atrás de termos de uma lista que só existe no privado.
+Boa parte das decisões gira em torno da privacidade. Como o site era surpresa e o código ia virar público, nada do designer podia aparecer aqui, nem no histórico. Por isso são dois repositórios, o deploy sai do privado (logs de Actions de repositório público são públicos) e hooks do git procuram termos de uma lista que só existe no privado. Eles olham cada commit e a mensagem dele, e antes do push varrem o histórico inteiro, binários inclusive.
 
 A ideia original e a pesquisa de portfólios que veio antes do código estão em [`docs/ideia.md`](docs/ideia.md) e [`docs/pesquisa-portfolios.md`](docs/pesquisa-portfolios.md). O vocabulário do projeto (fantasia, moldura, estandarte e o resto) está no [`GLOSSARY.md`](GLOSSARY.md), e a especificação completa no [`SPEC.md`](SPEC.md).
 

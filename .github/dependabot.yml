@@ -1,0 +1,7 @@
+# Mantém as Actions do CI, fixadas por SHA, em dia.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

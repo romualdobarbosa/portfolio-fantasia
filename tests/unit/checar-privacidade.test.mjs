@@ -213,3 +213,63 @@ test("hook de pre-commit bloqueia commit com achado", () => {
     assert.equal(liberado.status, 0, liberado.stderr);
   });
 });
+
+test("--historico acha termo em binário já apagado", () => {
+  comRepo({}, (dir) => {
+    writeFileSync(
+      join(dir, "foto.png"),
+      Buffer.concat([Buffer.from([0x89, 0, 1, 2]), Buffer.from(`autor: ${TERMO}`, "latin1")]),
+    );
+    git(dir, "add", "foto.png");
+    git(dir, "commit", "-q", "--no-verify", "-m", "foto");
+    git(dir, "rm", "-q", "foto.png");
+    git(dir, "commit", "-q", "--no-verify", "-m", "sem foto");
+    assert.equal(varrer(dir).codigo, 0);
+    const hist = varrer(dir, "--historico");
+    assert.equal(hist.codigo, 1);
+    assert.match(hist.saida, /binário foto\.png/);
+    assert.doesNotMatch(hist.saida, /zebulon/i);
+  });
+});
+
+test("--mensagem acha termo na mensagem e ignora comentários do git", () => {
+  comRepo({}, (dir) => {
+    const msg = join(dir, "MSG");
+    writeFileSync(msg, `Ajuste do rodapé\n\n# ${TERMO} em comentário não conta\n`);
+    assert.equal(varrer(dir, "--mensagem", msg).codigo, 0);
+    writeFileSync(msg, `Ajuste pedido por ${TERMO}\n`);
+    const r = varrer(dir, "--mensagem", msg);
+    assert.equal(r.codigo, 1);
+    assert.match(r.saida, /mensagem de commit:1/);
+    assert.doesNotMatch(r.saida, /zebulon/i);
+  });
+});
+
+test("hooks de commit-msg e pre-push bloqueiam mensagem com achado", () => {
+  comRepo({}, (dir) => {
+    mkdirSync(join(dir, "scripts"));
+    cpSync(script, join(dir, "scripts/checar-privacidade.mjs"));
+    cpSync(join(raiz, ".githooks"), join(dir, ".githooks"), { recursive: true });
+    git(dir, "config", "core.hooksPath", ".githooks");
+    writeFileSync(join(dir, "a.md"), "limpo\n");
+    git(dir, "add", "-A");
+
+    const bloqueado = spawnSync("git", ["commit", "-q", "-m", `feito para ${TERMO}`], { cwd: dir, encoding: "utf8" });
+    assert.notEqual(bloqueado.status, 0);
+    const liberado = spawnSync("git", ["commit", "-q", "-m", "ok"], { cwd: dir, encoding: "utf8" });
+    assert.equal(liberado.status, 0, liberado.stderr);
+
+    // Um commit que passou por fora dos hooks é barrado no push.
+    git(dir, "commit", "-q", "--no-verify", "--allow-empty", "-m", `de novo ${TERMO}`);
+    const remoto = mkdtempSync(join(tmpdir(), "remoto-"));
+    try {
+      git(remoto, "init", "-q", "--bare");
+      git(dir, "remote", "add", "origin", remoto);
+      const push = spawnSync("git", ["push", "-q", "origin", "main"], { cwd: dir, encoding: "utf8" });
+      assert.notEqual(push.status, 0);
+      assert.doesNotMatch(push.stderr, /zebulon/i);
+    } finally {
+      rmSync(remoto, { recursive: true, force: true });
+    }
+  });
+});

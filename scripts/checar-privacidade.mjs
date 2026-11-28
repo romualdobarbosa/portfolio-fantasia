@@ -18,7 +18,11 @@
 // Modos:
 //   (padrão)     arquivos rastreados e não ignorados da cópia de trabalho
 //   --stage      conteúdo que está no stage (usado pelo hook de pre-commit)
-//   --historico  todo o histórico (git log -p --all) e os e-mails de autor e committer
+//   --historico  todo o histórico (git log -p --all), os e-mails de autor e
+//                committer e os arquivos binários de qualquer commit (usado
+//                pelo hook de pre-push)
+//   --mensagem <arquivo>
+//                mensagem de commit (usado pelo hook de commit-msg)
 
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
@@ -42,7 +46,9 @@ const modo = process.argv.includes("--historico")
   ? "historico"
   : process.argv.includes("--stage")
     ? "stage"
-    : "arvore";
+    : process.argv.includes("--mensagem")
+      ? "mensagem"
+      : "arvore";
 
 function git(args) {
   return execFileSync("git", args, { encoding: "buffer", maxBuffer: 1024 * 1024 * 1024 });
@@ -141,6 +147,16 @@ if (modo === "arvore") {
   for (const caminho of arquivos) {
     checarArquivo(caminho, git(["show", `:${caminho}`]));
   }
+} else if (modo === "mensagem") {
+  const arquivo = process.argv[process.argv.indexOf("--mensagem") + 1];
+  const linhas = readFileSync(arquivo, "utf8").split("\n");
+  for (const [i, linha] of linhas.entries()) {
+    // Com commit -v, o diff vem depois da tesoura e já passou pelo pre-commit.
+    if (/^# -+ >8 -+$/.test(linha)) break;
+    if (linha.startsWith("#")) continue;
+    const motivo = checarLinha(linha);
+    if (motivo) achados.push(`mensagem de commit:${i + 1}: ${motivo}`);
+  }
 } else {
   const temCommit = (() => {
     try {
@@ -171,6 +187,28 @@ if (modo === "arvore") {
       const motivo = checarLinha(linha, arquivoReal);
       if (motivo) achados.push(`commit ${commit}${arquivo ? ` ${arquivo}` : ""}: ${motivo}`);
     }
+    // O git log -p só diz "Binary files differ": os binários de todo o
+    // histórico, inclusive os já apagados, são lidos direto do banco do git.
+    const objetos = new Map();
+    for (const linha of git(["rev-list", "--objects", "--all"]).toString("utf8").split("\n")) {
+      const [sha, ...caminho] = linha.split(" ");
+      if (sha && caminho.length > 0 && !objetos.has(sha)) objetos.set(sha, caminho.join(" "));
+    }
+    const lote = execFileSync("git", ["cat-file", "--batch"], {
+      input: [...objetos.keys()].join("\n") + "\n",
+      maxBuffer: 1024 * 1024 * 1024,
+    });
+    let pos = 0;
+    while (pos < lote.length) {
+      const fim = lote.indexOf(0x0a, pos);
+      const [sha, tipo, tamanho] = lote.subarray(pos, fim).toString("utf8").split(" ");
+      const conteudo = lote.subarray(fim + 1, fim + 1 + Number(tamanho));
+      pos = fim + 1 + Number(tamanho) + 1;
+      if (tipo !== "blob" || !ehBinario(conteudo)) continue;
+      if (temTermo(conteudo.toString("latin1"))) {
+        achados.push(`binário ${mascarar(objetos.get(sha))} (${sha.slice(0, 12)}): termo da lista privada`);
+      }
+    }
   }
 }
 
@@ -181,6 +219,6 @@ if (achados.length > 0) {
   process.exit(1);
 }
 
-const escopo = { arvore: "arquivos", stage: "stage", historico: "histórico" }[modo];
+const escopo = { arvore: "arquivos", stage: "stage", historico: "histórico", mensagem: "mensagem" }[modo];
 const lista = termos.length > 0 ? "com a lista privada" : "sem a lista privada, só e-mails";
 console.log(`Privacidade: nada encontrado (${escopo}, ${lista}).`);

@@ -6,22 +6,26 @@ import type { Site } from "../tipos";
 import Estandarte from "./estandarte.svg";
 import Cortejo from "./Cortejo.astro";
 import { tamanhoNome, VAO } from "./nome";
+import { createHash } from "node:crypto";
 
 interface Props {
   site: Site;
 }
 const { site } = Astro.props;
 const tamanho = tamanhoNome(site.apelido, site.nome);
+
+// Antes de pintar: quem já viu a abertura nesta sessão (voltou de um
+// projeto, recarregou) recebe o estado final, sem esperar de novo.
+// Script inline fica fora dos hashes que o Astro calcula para a CSP; o hash
+// sai do próprio texto, então muda junto se o script mudar.
+const marcaVista = `try {
+  if (sessionStorage.getItem("abertura-vista")) document.documentElement.dataset.aberturaVista = "";
+  else sessionStorage.setItem("abertura-vista", "1");
+} catch {}`;
+Astro.csp?.insertScriptHash(`sha256-${createHash("sha256").update(marcaVista).digest("base64")}`);
 ---
 
-<!-- Antes de pintar: quem já viu a abertura nesta sessão (voltou de um
-     projeto, recarregou) recebe o estado final, sem esperar de novo. -->
-<script is:inline>
-  try {
-    if (sessionStorage.getItem("abertura-vista")) document.documentElement.dataset.aberturaVista = "";
-    else sessionStorage.setItem("abertura-vista", "1");
-  } catch {}
-</script>
+<script is:inline set:html={marcaVista} />
 <header class="abertura" data-abertura>
   <Cortejo />
   <div class="estandarte" data-estandarte>

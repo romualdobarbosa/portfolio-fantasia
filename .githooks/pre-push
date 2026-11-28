@@ -1,0 +1,4 @@
+#!/bin/sh
+# Última barreira antes do repositório público: varre todo o histórico,
+# mensagens e binários inclusive.
+exec node scripts/checar-privacidade.mjs --historico

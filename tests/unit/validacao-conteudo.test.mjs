@@ -125,3 +125,16 @@ test("noindex sai do HTML só com NOINDEX=false", () => {
     assert.doesNotMatch(readFileSync(join(dir, "dist/index.html"), "utf8"), robots);
   });
 });
+
+test("link de rede que não é https derruba o build", () => {
+  comProjeto((dir) => {
+    const caminho = join(dir, "teste/site.json");
+    writeFileSync(
+      caminho,
+      readFileSync(caminho, "utf8").replace("https://example.com/instagram", "javascript:alert(1)"),
+    );
+    const { codigo, saida } = build(dir);
+    assert.notEqual(codigo, 0);
+    assert.match(saida, /redes/);
+  });
+});
