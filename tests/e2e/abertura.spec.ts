@@ -3,6 +3,22 @@ import { expect, test, type Page } from "@playwright/test";
 // Só a Bloco tem animação; a lisa passa pelos mesmos testes sem ela.
 const animada = async (page: Page) => (await page.locator("html").getAttribute("data-fantasia")) === "bloco";
 
+// Estado da abertura num instante só: marcada como vista, sem confete, nome
+// visível e toda animação com fim já terminada (há pelo menos uma).
+const retrato = (page: Page) =>
+  page.evaluate(() => {
+    const finitas = document
+      .getAnimations()
+      .filter((a) => a.timeline instanceof DocumentTimeline)
+      .filter((a) => a.effect?.getComputedTiming().endTime !== Infinity);
+    return {
+      vista: "aberturaVista" in document.documentElement.dataset,
+      confete: document.querySelectorAll("[data-confete] span").length,
+      opacidade: getComputedStyle(document.querySelector("[data-abertura] h1")!).opacity,
+      entrada: finitas.length > 0 && finitas.every((a) => a.playState === "finished"),
+    };
+  });
+
 test.describe("abertura com movimento", () => {
   test("a entrada termina em até 3 s; depois, só a ginga do cortejo", async ({ page }) => {
     await page.goto("/");
@@ -65,17 +81,24 @@ test.describe("abertura com movimento", () => {
     await page.goto("/");
     test.skip(!(await animada(page)), "só a Bloco tem abertura animada");
     await page.goto("/");
-    await expect(page.locator("[data-abertura] h1")).toHaveCSS("opacity", "1");
-    await expect(page.locator("[data-confete] span")).toHaveCount(0);
-    // A entrada termina na hora; só a ginga e a flutuação seguem rodando.
-    const entrada = await page.evaluate(() =>
+    // Retrato do instante, sem esperar: uma asserção que repete passaria
+    // também com a abertura animando de novo, só que mais devagar.
+    expect(await retrato(page)).toEqual({ vista: true, confete: 0, opacidade: "1", entrada: true });
+  });
+
+  test("ao voltar de um projeto, a abertura já está pronta", async ({ page }) => {
+    await page.goto("/");
+    test.skip(!(await animada(page)), "só a Bloco tem abertura animada");
+    await page.waitForFunction(() =>
       document
         .getAnimations()
-        .filter((a) => a.timeline instanceof DocumentTimeline)
-        .filter((a) => a.effect?.getComputedTiming().endTime !== Infinity)
-        .map((a) => a.playState),
+        .every((a) => a.effect?.getComputedTiming().endTime === Infinity || a.playState === "finished"),
     );
-    for (const estado of entrada) expect(estado).toBe("finished");
+    const card = page.locator("[data-grid] [data-card]").first();
+    await card.scrollIntoViewIfNeeded();
+    await Promise.all([page.waitForURL(/\/projetos\//), card.click()]);
+    await page.goBack();
+    expect(await retrato(page)).toEqual({ vista: true, confete: 0, opacidade: "1", entrada: true });
   });
 
   test("o nome cabe no papel do estandarte sem partir palavra", async ({ page }) => {
@@ -95,7 +118,11 @@ test.describe("abertura com movimento", () => {
           if (r.getClientRects().length > 1) partidas.push(m[0]);
         }
       }
-      return { partidas, sobraAltura: h1.scrollHeight - h1.clientHeight, sobraLargura: h1.scrollWidth - h1.clientWidth };
+      return {
+        partidas,
+        sobraAltura: h1.scrollHeight - h1.clientHeight,
+        sobraLargura: h1.scrollWidth - h1.clientWidth,
+      };
     });
     expect(medida.partidas).toEqual([]);
     expect(medida.sobraAltura).toBeLessThanOrEqual(0);

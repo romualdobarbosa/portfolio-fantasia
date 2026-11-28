@@ -207,7 +207,7 @@ const tamanho = tamanhoNome(site.apelido, site.nome);
     }
 
     .nome {
-      animation: aparece calc(500ms * var(--tempo)) cubic-bezier(0.23, 1, 0.32, 1) calc(500ms * var(--tempo)) both;
+      animation: abertura-aparece calc(500ms * var(--tempo)) cubic-bezier(0.23, 1, 0.32, 1) calc(500ms * var(--tempo)) both;
     }
   }
 
@@ -274,7 +274,7 @@ const tamanho = tamanhoNome(site.apelido, site.nome);
     }
   }
 
-  @keyframes aparece {
+  @keyframes abertura-aparece {
     from {
       opacity: 0;
       scale: 0.95;
