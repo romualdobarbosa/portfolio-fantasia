@@ -193,9 +193,12 @@ Astro.csp?.insertScriptHash(`sha256-${createHash("sha256").update(marcaVista).di
 
   /* Só anima quem não pediu movimento reduzido. O estado final é o padrão. */
   @media (prefers-reduced-motion: no-preference) {
-    /* O pano se solta da haste de cima pra baixo, sem achatar a arte. */
+    /* O pano se solta da haste de cima pra baixo, sem achatar a arte.
+       backwards, não both: o inset(0) final não corta nada, mas preso no
+       tecido tira a franja do compositor e ela passa a pintar no main
+       thread a cada quadro (medido em trace com CPU 4x). */
     .arte :global(.estandarte-tecido) {
-      animation: desenrola calc(800ms * var(--tempo)) cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation: desenrola calc(800ms * var(--tempo)) cubic-bezier(0.16, 1, 0.3, 1) backwards;
     }
 
     .arte :global(.estandarte-franja) {

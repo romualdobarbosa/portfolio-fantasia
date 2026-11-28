@@ -136,6 +136,18 @@ test.describe("abertura com movimento", () => {
   });
 });
 
+test.describe("pano do estandarte", () => {
+  // Um clip-path que sobra no tecido depois da entrada tira a franja do
+  // compositor: ela passa a ser pintada no main thread a cada quadro.
+  test("depois de desenrolar, o tecido fica sem clip-path", async ({ page }) => {
+    await page.goto("/");
+    test.skip(!(await animada(page)), "só a Bloco tem o estandarte");
+    const tecido = page.locator("[data-abertura] .estandarte-tecido");
+    await tecido.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
+    expect(await tecido.evaluate((el) => getComputedStyle(el).clipPath)).toBe("none");
+  });
+});
+
 test.describe("abertura com sessionStorage bloqueado", () => {
   // Navegação privada e alguns bloqueadores fazem sessionStorage lançar erro.
   test("a abertura anima normalmente e a página não quebra", async ({ page }) => {
