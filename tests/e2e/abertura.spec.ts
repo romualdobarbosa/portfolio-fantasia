@@ -61,6 +61,23 @@ test.describe("abertura com movimento", () => {
     await expect(card).toBeInViewport();
   });
 
+  test("na segunda vez na sessão, a abertura já chega pronta", async ({ page }) => {
+    await page.goto("/");
+    test.skip(!(await animada(page)), "só a Bloco tem abertura animada");
+    await page.goto("/");
+    await expect(page.locator("[data-abertura] h1")).toHaveCSS("opacity", "1");
+    await expect(page.locator("[data-confete] span")).toHaveCount(0);
+    // A entrada termina na hora; só a ginga e a flutuação seguem rodando.
+    const entrada = await page.evaluate(() =>
+      document
+        .getAnimations()
+        .filter((a) => a.timeline instanceof DocumentTimeline)
+        .filter((a) => a.effect?.getComputedTiming().endTime !== Infinity)
+        .map((a) => a.playState),
+    );
+    for (const estado of entrada) expect(estado).toBe("finished");
+  });
+
   test("a abertura não passa da altura da tela", async ({ page }) => {
     await page.goto("/");
     const altura = await page.locator("[data-abertura]").evaluate((el) => el.getBoundingClientRect().height);

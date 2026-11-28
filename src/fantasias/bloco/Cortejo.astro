@@ -305,8 +305,8 @@ const nomes = [
   @media (prefers-reduced-motion: no-preference) {
     :global(.f-figura) {
       animation:
-        sobe 700ms cubic-bezier(0.16, 1, 0.3, 1) var(--atraso) both,
-        ginga calc(var(--ginga) * 2) ease-in-out calc(var(--atraso) + 700ms) infinite;
+        sobe calc(700ms * var(--tempo, 1)) cubic-bezier(0.16, 1, 0.3, 1) calc(var(--atraso) * var(--tempo, 1)) both,
+        ginga calc(var(--ginga) * 2) linear calc((var(--atraso) + 700ms) * var(--tempo, 1)) infinite;
     }
 
     :global(.f-notas),
@@ -316,14 +316,14 @@ const nomes = [
     :global(.f-sombrinha-de-frevo) {
       transform-origin: 50% 50%;
       animation:
-        aparece 500ms ease-out var(--atraso) both,
-        flutua var(--ginga) ease-in-out calc(var(--atraso) + 500ms) infinite alternate;
+        aparece calc(500ms * var(--tempo, 1)) cubic-bezier(0.23, 1, 0.32, 1) calc(var(--atraso) * var(--tempo, 1)) both,
+        flutua var(--ginga) ease-in-out calc((var(--atraso) + 500ms) * var(--tempo, 1)) infinite alternate;
     }
 
     :global(.f-confete) {
       animation:
-        aparece 700ms ease-out var(--atraso) both,
-        flutua var(--ginga) ease-in-out calc(var(--atraso) + 700ms) infinite alternate;
+        aparece calc(700ms * var(--tempo, 1)) cubic-bezier(0.23, 1, 0.32, 1) calc(var(--atraso) * var(--tempo, 1)) both,
+        flutua var(--ginga) ease-in-out calc((var(--atraso) + 700ms) * var(--tempo, 1)) infinite alternate;
     }
 
     /* Fitas penduradas: descem do teto e balançam presas pela ponta. */
@@ -332,8 +332,8 @@ const nomes = [
     :global(.f-serpentina-2c) {
       transform-origin: 50% 0;
       animation:
-        desce 600ms cubic-bezier(0.16, 1, 0.3, 1) var(--atraso) both,
-        ginga calc(var(--ginga) * 2) ease-in-out calc(var(--atraso) + 600ms) infinite;
+        desce calc(600ms * var(--tempo, 1)) cubic-bezier(0.16, 1, 0.3, 1) calc(var(--atraso) * var(--tempo, 1)) both,
+        ginga calc(var(--ginga) * 2) linear calc((var(--atraso) + 600ms) * var(--tempo, 1)) infinite;
     }
 
     /* Fora da tela, para: nada gira à toa enquanto se vê o grid. */
@@ -349,13 +349,24 @@ const nomes = [
     }
   }
 
-  /* Começa e termina no 0°, onde a subida deixou a figura: sem tranco. */
+  /* Começa e termina no 0°, onde a subida deixou a figura: sem tranco.
+     Uma curva por trecho, as metades de uma senoide: a figura só para nos
+     extremos e passa pelo meio na velocidade máxima, como um pêndulo. */
   @keyframes ginga {
+    0% {
+      rotate: 0deg;
+      animation-timing-function: cubic-bezier(0.61, 1, 0.88, 1);
+    }
     25% {
       rotate: var(--balanco);
+      animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
     }
     75% {
       rotate: calc(var(--balanco) * -1);
+      animation-timing-function: cubic-bezier(0.12, 0, 0.39, 0);
+    }
+    100% {
+      rotate: 0deg;
     }
   }
 
@@ -369,6 +380,7 @@ const nomes = [
   @keyframes aparece {
     from {
       opacity: 0;
+      scale: 0.96;
     }
   }
 

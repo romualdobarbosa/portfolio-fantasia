@@ -12,6 +12,14 @@ interface Props {
 const { site } = Astro.props;
 ---
 
+<!-- Antes de pintar: quem já viu a abertura nesta sessão (voltou de um
+     projeto, recarregou) recebe o estado final, sem esperar de novo. -->
+<script is:inline>
+  try {
+    if (sessionStorage.getItem("abertura-vista")) document.documentElement.dataset.aberturaVista = "";
+    else sessionStorage.setItem("abertura-vista", "1");
+  } catch {}
+</script>
 <header class="abertura" data-abertura>
   <Cortejo />
   <div class="estandarte" data-estandarte>
@@ -51,14 +59,16 @@ const { site } = Astro.props;
             { opacity: 1, offset: 0.75 },
             { transform: `translate(${deriva}px, ${height}px) rotate(${giro}deg)`, opacity: 0 },
           ],
-          { duration: duracao, delay: atraso, easing: "cubic-bezier(.25,.6,.45,1)", fill: "backwards" },
+          // Linear: o confete chega logo à velocidade final e cai constante.
+          { duration: duracao, delay: atraso, easing: "linear", fill: "backwards" },
         )
         .finished.then(() => papel.remove(), () => papel.remove());
     }
   }
 
   const caixa = document.querySelector<HTMLElement>("[data-confete]");
-  if (caixa && !matchMedia("(prefers-reduced-motion: reduce)").matches) soltarConfete(caixa);
+  const vista = "aberturaVista" in document.documentElement.dataset;
+  if (caixa && !vista && !matchMedia("(prefers-reduced-motion: reduce)").matches) soltarConfete(caixa);
 
   // O cortejo ginga sem parar; fora da tela, pausa (o CSS lê data-fora).
   const abertura = document.querySelector<HTMLElement>("[data-abertura]");
@@ -77,6 +87,9 @@ const { site } = Astro.props;
     /* Largura do estandarte (a mesma conta do .estandarte), para o cortejo
        se ancorar nas bordas dele. */
     --larg: min(100vw - 2 * var(--espaco-m), (var(--altura) - 2 * var(--espaco-m)) * 600 / 780);
+    /* Multiplica as durações e atrasos da entrada. Em 0, tudo já começa no
+       estado final (a ginga do cortejo continua). */
+    --tempo: 1;
     position: relative;
     overflow: hidden;
     display: grid;
@@ -163,26 +176,31 @@ const { site } = Astro.props;
     height: 0.9rem;
   }
 
+  :global(:root[data-abertura-vista]) .abertura {
+    --tempo: 0;
+  }
+
   /* Só anima quem não pediu movimento reduzido. O estado final é o padrão. */
   @media (prefers-reduced-motion: no-preference) {
+    /* O pano se solta da haste de cima pra baixo, sem achatar a arte. */
     .arte :global(.estandarte-tecido) {
-      transform-box: view-box;
-      transform-origin: 300px 195px;
-      animation: desenrola 800ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation: desenrola calc(800ms * var(--tempo)) cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     .arte :global(.estandarte-franja) {
       transform-box: view-box;
       transform-origin: 300px 600px;
-      animation: franja 700ms ease-in-out 600ms 3 alternate;
+      /* Número par de idas e voltas: termina no 0°, sem salto. */
+      animation: franja calc(700ms * var(--tempo)) ease-in-out calc(600ms * var(--tempo)) 2 alternate;
     }
 
     .estandarte {
-      animation: balanca 1800ms ease-out 600ms both;
+      /* Pêndulo: parado nos extremos, rápido no meio. */
+      animation: balanca calc(1800ms * var(--tempo)) cubic-bezier(0.37, 0, 0.63, 1) calc(600ms * var(--tempo)) both;
     }
 
     .nome {
-      animation: aparece 500ms ease-out 500ms both;
+      animation: aparece calc(500ms * var(--tempo)) cubic-bezier(0.23, 1, 0.32, 1) calc(500ms * var(--tempo)) both;
     }
   }
 
@@ -215,7 +233,10 @@ const { site } = Astro.props;
 
   @keyframes desenrola {
     from {
-      transform: scaleY(0);
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0);
     }
   }
 
@@ -249,7 +270,7 @@ const { site } = Astro.props;
   @keyframes aparece {
     from {
       opacity: 0;
-      scale: 0.85;
+      scale: 0.95;
     }
   }
 </style>
