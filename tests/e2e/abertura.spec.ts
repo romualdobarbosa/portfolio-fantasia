@@ -78,6 +78,30 @@ test.describe("abertura com movimento", () => {
     for (const estado of entrada) expect(estado).toBe("finished");
   });
 
+  test("o nome cabe no papel do estandarte sem partir palavra", async ({ page }) => {
+    await page.goto("/");
+    test.skip(!(await animada(page)), "só a Bloco tem o nome no estandarte");
+    await page.evaluate(() => document.fonts.ready);
+    const medida = await page.locator("[data-abertura] h1").evaluate((h1) => {
+      const partidas: string[] = [];
+      for (const no of h1.querySelectorAll("span")) {
+        const texto = no.firstChild;
+        if (!texto || texto.nodeType !== Node.TEXT_NODE) continue;
+        const conteudo = texto.textContent ?? "";
+        for (const m of conteudo.matchAll(/\S+/g)) {
+          const r = document.createRange();
+          r.setStart(texto, m.index);
+          r.setEnd(texto, m.index + m[0].length);
+          if (r.getClientRects().length > 1) partidas.push(m[0]);
+        }
+      }
+      return { partidas, sobraAltura: h1.scrollHeight - h1.clientHeight, sobraLargura: h1.scrollWidth - h1.clientWidth };
+    });
+    expect(medida.partidas).toEqual([]);
+    expect(medida.sobraAltura).toBeLessThanOrEqual(0);
+    expect(medida.sobraLargura).toBeLessThanOrEqual(0);
+  });
+
   test("a abertura não passa da altura da tela", async ({ page }) => {
     await page.goto("/");
     const altura = await page.locator("[data-abertura]").evaluate((el) => el.getBoundingClientRect().height);

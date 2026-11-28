@@ -5,11 +5,13 @@
 import type { Site } from "../tipos";
 import Estandarte from "./estandarte.svg";
 import Cortejo from "./Cortejo.astro";
+import { tamanhoNome, VAO } from "./nome";
 
 interface Props {
   site: Site;
 }
 const { site } = Astro.props;
+const tamanho = tamanhoNome(site.apelido, site.nome);
 ---
 
 <!-- Antes de pintar: quem já viu a abertura nesta sessão (voltou de um
@@ -24,7 +26,10 @@ const { site } = Astro.props;
   <Cortejo />
   <div class="estandarte" data-estandarte>
     <Estandarte class="arte" />
-    <h1 class="nome">
+    <h1
+      class="nome"
+      style={`--tam-bloco: ${tamanho.bloco}cqi; --tam-pessoa: ${tamanho.pessoa}cqi; --vao: ${VAO}cqi`}
+    >
       <span class="bloco">Bloco <span class="junto">do {site.apelido}</span></span>
       <span class="pessoa">{site.nome}</span>
     </h1>
@@ -116,27 +121,29 @@ const { site } = Astro.props;
   }
 
   /* "Bloco do Fusca" e o nome ficam no miolo de papel, abaixo do Fusca
-     desenhado no estandarte (coordenadas do viewBox). */
+     desenhado no estandarte (coordenadas do viewBox). Os tamanhos vêm de
+     nome.ts, que garante palavra inteira na linha e tudo dentro do papel.
+     Se mesmo assim sobrar, o excesso desce (safe), nunca sobe no Fusca. */
   .nome {
     position: absolute;
     inset: 43.5% 30% 30%;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 0.35em;
+    justify-content: safe center;
+    gap: var(--vao);
     margin: 0;
     font-family: var(--fonte-titulo);
     font-weight: var(--peso-titulo);
     line-height: 1.05;
     text-align: center;
     text-wrap: balance;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 
   .bloco {
     color: var(--cor-texto);
-    font-size: 4.3cqi;
+    font-size: var(--tam-bloco);
   }
 
   /* Se precisar quebrar, quebra em "Bloco / do Fusca", nunca no apelido. */
@@ -146,7 +153,7 @@ const { site } = Astro.props;
 
   .pessoa {
     color: var(--cor-destaque);
-    font-size: 9.5cqi;
+    font-size: var(--tam-pessoa);
   }
 
   /* Franja de urucum pendurada na borda de baixo, como a do estandarte: tira
