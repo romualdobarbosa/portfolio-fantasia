@@ -27,7 +27,3 @@ export function site(): Site {
   const [dados] = JSON.parse(readFileSync(join(base, "site.json"), "utf8")) as Site[];
   return dados!;
 }
-
-export function emailDoSite(): string {
-  return site().email;
-}

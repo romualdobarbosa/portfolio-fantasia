@@ -3,9 +3,10 @@
 // borda esquerda) e Fortaleza (a Ponte dos Ingleses, na borda direita). No
 // celular fica só a ponte, de ponta a ponta, com o nome em cima. Um palco de
 // urucum com a borda de cima recortada em gomos fecha o papel do grid; as
-// peças sobem com o scroll. Os links ficam na base azul-tinta, porque texto
-// pequeno sobre urucum não passa de 4,5:1.
+// peças sobem com o scroll. As redes ficam na base azul-tinta, em ícone, e o
+// nome da rede vai pro leitor de tela.
 import type { Site } from "../tipos";
+import { iconeDaRede } from "./redes";
 import Stencil from "./Stencil.astro";
 
 interface Props {
@@ -21,13 +22,21 @@ const { site } = Astro.props;
     <Stencil nome="ponte-dos-ingleses" class="ponte" />
   </div>
   <ul class="redes">
-    <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
     {
-      site.redes.map(({ rede, url }) => (
-        <li>
-          <a href={url}>{rede}</a>
-        </li>
-      ))
+      site.redes.map(({ rede, url }) => {
+        const icone = iconeDaRede(rede);
+        return (
+          <li>
+            {icone ? (
+              <a href={url} aria-label={rede} title={rede} class="icone">
+                <svg viewBox="0 0 24 24" aria-hidden="true" set:html={icone} />
+              </a>
+            ) : (
+              <a href={url}>{rede}</a>
+            )}
+          </li>
+        );
+      })
     }
   </ul>
 </footer>
@@ -118,6 +127,24 @@ const { site } = Astro.props;
 
   a {
     color: inherit;
+  }
+
+  /* Alvo de 44 px em volta de um ícone de 28. */
+  .icone {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+  }
+
+  .icone svg {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .icone:hover {
+    color: var(--cor-acento);
   }
 
   a:focus-visible {

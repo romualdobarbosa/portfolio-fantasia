@@ -1,14 +1,6 @@
----
-interface Props {
-  email: string;
-}
-const { email } = Astro.props;
----
-
 <nav class="menu" aria-label="Menu" data-menu>
   <a href="/#projetos">Projetos</a>
   <a href="/sobre/">Sobre</a>
-  <a href={`mailto:${email}`} data-email>E-mail</a>
 </nav>
 
 <style>
@@ -37,13 +29,6 @@ const { email } = Astro.props;
     text-decoration: none;
     white-space: nowrap;
     border-radius: 999px;
-  }
-
-  /* A ação principal (falar com o designer) leva o acento num fio, não na
-     letra: turquesa nunca vira texto pequeno. */
-  a[data-email] {
-    text-decoration: underline 2px var(--cor-acento);
-    text-underline-offset: 0.3em;
   }
 
   a:hover {

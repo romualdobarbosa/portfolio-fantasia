@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { emailDoSite, slugsEmOrdem } from "./conteudo";
+import { slugsEmOrdem } from "./conteudo";
 
 const paginas = ["/", `/projetos/${slugsEmOrdem()[0]}/`, "/sobre/"];
 
@@ -9,15 +9,11 @@ for (const pagina of paginas) {
       await page.goto(pagina);
     });
 
-    test("tem Projetos, Sobre e o e-mail do site", async ({ page }) => {
+    test("tem só Projetos e Sobre", async ({ page }) => {
       const links = page.locator("[data-menu] a");
-      await expect(links).toHaveCount(3);
+      await expect(links).toHaveCount(2);
       await expect(links.nth(0)).toHaveAttribute("href", /^\/(#projetos)?$/);
       await expect(links.nth(1)).toHaveAttribute("href", "/sobre/");
-      await expect(page.locator("[data-menu] [data-email]")).toHaveAttribute(
-        "href",
-        `mailto:${emailDoSite()}`,
-      );
     });
 
     test("continua visível depois de rolar até o fim, sem cobrir o rodapé", async ({ page }) => {
@@ -35,9 +31,9 @@ for (const pagina of paginas) {
       expect(sobrepoe).toBe(false);
     });
 
-    test("teclado alcança os três itens com foco visível", async ({ page }) => {
+    test("teclado alcança os dois itens com foco visível", async ({ page }) => {
       const alcancados: string[] = [];
-      for (let i = 0; i < 6 && alcancados.length < 3; i++) {
+      for (let i = 0; i < 6 && alcancados.length < 2; i++) {
         await page.keyboard.press("Tab");
         const foco = await page.evaluate(() => {
           const el = document.activeElement as HTMLElement | null;
@@ -51,7 +47,7 @@ for (const pagina of paginas) {
           alcancados.push(foco.href);
         }
       }
-      expect(alcancados).toHaveLength(3);
+      expect(alcancados).toHaveLength(2);
     });
   });
 }

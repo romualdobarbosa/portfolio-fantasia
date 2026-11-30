@@ -37,7 +37,7 @@ test("404 dentro da moldura, com menu e volta ao grid", async ({ page }) => {
   const resposta = await page.goto("/nao-existe/");
   expect(resposta?.status()).toBe(404);
   await expect(page.locator("[data-404] h1")).toBeVisible();
-  await expect(page.locator("[data-menu] a")).toHaveCount(3);
+  await expect(page.locator("[data-menu] a")).toHaveCount(2);
   await page.locator("[data-404] [data-voltar]").click();
   await expect(page).toHaveURL(/\/#projetos$/);
   await expect(page.locator("[data-grid]")).toBeVisible();
