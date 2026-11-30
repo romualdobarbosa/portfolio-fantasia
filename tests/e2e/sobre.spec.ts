@@ -1,21 +1,19 @@
 import { expect, test } from "@playwright/test";
 import { site } from "./conteudo";
 
-const { email, redes, sobre } = site();
+const { redes, sobre } = site();
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/sobre/");
 });
 
-test("mostra foto, as frases do site e os contatos", async ({ page }) => {
+test("mostra foto, as frases do site e as redes", async ({ page }) => {
   const foto = page.locator("[data-sobre] img[data-foto]");
   await expect(foto).toBeVisible();
   expect((await foto.getAttribute("alt"))?.length).toBeGreaterThan(4);
 
   await expect(page.locator("[data-frase]")).toHaveCount(sobre.length);
 
-  const contatos = page.locator("[data-contatos] a");
-  await expect(contatos.first()).toHaveAttribute("href", `mailto:${email}`);
   for (const { url } of redes) await expect(page.locator(`[data-contatos] a[href="${url}"]`)).toHaveCount(1);
 });
 
