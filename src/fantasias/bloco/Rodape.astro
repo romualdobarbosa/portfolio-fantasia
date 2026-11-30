@@ -1,6 +1,7 @@
 ---
 // Rodapé da Bloco: o nome no meio, como ponte entre Olinda (o casario, na
-// borda esquerda) e Fortaleza (a Ponte dos Ingleses, na borda direita). No
+// borda esquerda) e Fortaleza (a Ponte dos Ingleses, na borda direita), as
+// duas peças deitadas e espelhadas. No
 // celular fica só a ponte, de ponta a ponta, com o nome em cima. Um palco de
 // urucum com a borda de cima recortada em gomos fecha o papel do grid; as
 // peças sobem com o scroll. As redes ficam na base azul-tinta, em ícone, e o
@@ -48,19 +49,20 @@ const { site } = Astro.props;
   }
 
   .palco {
-    /* Altura do casario. A ponte (4,25:1, baixa e vazada) fica com umas 2,6
-       vezes a largura dele, para os dois lados pesarem parecido. */
-    --casario: clamp(10rem, 16.5vw, 19rem);
+    /* Largura máxima de cada peça. Casario (2,88:1) e ponte (4,25:1) são as
+       duas deitadas e ocupam a sua coluna do mesmo jeito, espelhadas. */
+    --peca: clamp(20rem, 34vw, 40rem);
     position: relative;
     overflow: hidden;
     display: grid;
-    /* Nome na coluna do meio; as de fora dizem quanto sobra pra ponte e
-       nunca ficam mais estreitas que o casario (4:5) mais um respiro, então
-       nome longo quebra a linha em vez de cobrir as peças. */
-    --lateral: calc(var(--casario) * 0.8 + 1rem);
+    /* Nome na coluna do meio; as de fora dizem quanto sobra pras peças e
+       nunca ficam mais estreitas que um terço delas, então nome longo quebra
+       a linha em vez de cobrir o casario ou a ponte. */
+    --lateral: calc(var(--peca) / 3);
     grid-template-columns: minmax(var(--lateral), 1fr) auto minmax(var(--lateral), 1fr);
     place-items: center;
-    min-height: calc(var(--casario) + var(--gomo) / 2 + var(--espaco-m));
+    /* Cabe o casario inteiro, que é a mais alta das duas. */
+    min-height: calc(var(--peca) / 2.88 + var(--gomo) / 2 + var(--espaco-m));
     padding: var(--espaco-m);
     background: var(--cor-destaque);
     /* Gomos na borda de cima: semicírculos que sobem do urucum pro papel.
@@ -81,18 +83,22 @@ const { site } = Astro.props;
     bottom: -1px;
   }
 
+  /* Cada uma posicionada na sua coluna de fora (até a borda), então o teto
+     é o que o nome deixa livre, menos um respiro: nome longo encolhe a peça
+     em vez de cair em cima dela. */
+  .palco :global(.casario),
+  .palco :global(.ponte) {
+    width: min(var(--peca), 100% - 1rem);
+    height: auto;
+  }
+
   .palco :global(.casario) {
-    --h: var(--casario);
+    grid-column: auto / 2;
     left: 0;
   }
 
   .palco :global(.ponte) {
-    /* Posicionada na coluna da direita (até a borda), então o teto é o que
-       o nome deixa livre, menos um respiro: nome longo encolhe a ponte em
-       vez de cair em cima dela. */
     grid-column: 3 / auto;
-    width: min(var(--casario) * 0.8 * 2.6, 100% - 1rem);
-    height: auto;
     right: 0;
   }
 
