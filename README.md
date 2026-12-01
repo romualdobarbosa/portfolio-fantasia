@@ -1,6 +1,6 @@
 # portfolio-fantasia
 
-Um amigo designer, apelidado de Fusca, usava um template de portfólio que não mostrava direito o trabalho dele nem dizia quem ele era. Resolvi fazer um site novo e dar de presente, sem ele saber. Este repositório é o código desse site. O conteúdo real (projetos, imagens, textos) mora num repositório privado, e aqui tudo roda com um conteúdo de demonstração fictício.
+Um amigo designer, apelidado de Fusca, usava um template de portfólio que não mostrava direito o trabalho dele nem dizia quem ele era. Resolvi fazer um site novo e dar de presente, sem ele saber. O presente já foi entregue, e o site está no ar em [bloco-do-fusca.pages.dev](https://bloco-do-fusca.pages.dev). Este repositório é o código desse site. O conteúdo real (projetos, imagens, textos) mora num repositório privado, e aqui tudo roda com um conteúdo de demonstração fictício.
 
 ## O conceito
 
